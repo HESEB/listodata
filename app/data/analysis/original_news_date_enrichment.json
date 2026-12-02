@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-01T21:24:03Z",
+  "updated_at": "2026-12-02T17:32:06Z",
   "policy": "phase8_original_news_date_enrichment_v2",
   "summary": {
     "processed_count": 40,
-    "access_success_count": 40,
+    "access_success_count": 35,
     "enriched_count": 0,
-    "failed_count": 0,
+    "failed_count": 5,
     "skipped_count": 0,
-    "access_success_rate": 100.0,
+    "access_success_rate": 87.5,
     "date_found_rate": 0.0,
     "date_found_rate_given_access": 0.0,
     "publisher_count": 1,
@@ -16,7 +16,8 @@
     "critical_publisher_count": 1,
     "source_counts": {},
     "failure_category_counts": {
-      "metadata_not_found": 40
+      "metadata_not_found": 35,
+      "http_blocked": 5
     },
     "exception_applied_count": 1,
     "auto_applied_count": 0
@@ -24,24 +25,77 @@
   "publishers": [
     {
       "publisher_key": "news.google.com",
-      "publisher": "BBS불교방송",
+      "publisher": "경북일보",
       "domain": "news.google.com",
       "attempted_count": 40,
-      "access_success_count": 40,
+      "access_success_count": 35,
       "date_found_count": 0,
-      "metadata_not_found_count": 40,
-      "failed_count": 0,
-      "failure_categories": {},
+      "metadata_not_found_count": 35,
+      "failed_count": 5,
+      "failure_categories": {
+        "http_blocked": 5
+      },
       "exception_ids": [
         "google_news_redirect"
       ],
-      "access_success_rate": 100.0,
+      "access_success_rate": 87.5,
       "date_found_rate": 0.0,
       "date_found_rate_given_access": 0.0,
       "health_status": "critical"
     }
   ],
-  "failures": [],
+  "failures": [
+    {
+      "event_id": "NEWS_a3731b67b6",
+      "publisher": "축산정보뉴스",
+      "domain": "news.google.com",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBCMmotTnlNRnJZMVB1Z0U1c0RrTjZ2U3ZDRVlQMmg2YUw5VTdmb3VKbXRESnpCN1ZIdDZJZ2hwXzQ5Y1VzYTBySC02QXJDUF9YZjY0V2F2WVJrd3duREpZ?oc=5",
+      "failure_category": "http_blocked",
+      "http_status": 429,
+      "exception_id": "google_news_redirect",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "event_id": "NEWS_876eb29d40",
+      "publisher": "축산신문",
+      "domain": "news.google.com",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE85a0pkazdIb1lPNW85YTZZcjJBaHhvd1RkbGU0ak9wdDdqZnJtNnYyaDRHdlFBN1RuNDFrYkNVaER6YTNmdDdUNjBVTk4ycVRLVzVsVkUyLTA4RVlyZS01QkYwZ283Sktn?oc=5",
+      "failure_category": "http_blocked",
+      "http_status": 429,
+      "exception_id": "google_news_redirect",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "event_id": "NEWS_c22f8c6b1c",
+      "publisher": "축산신문",
+      "domain": "news.google.com",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE83dHI3eU1VUTcwWjZ0ZDZ5YnVBdzZ0a29RSWtzbVBhRllNYW9fVlJzMkIyZ0lNMF9vMlhwQ2hfYnROdnlfakFKZVNZM09BRlZLWTh1Q1VtU1dKYjAxd2pQSm15VzctdzZ1?oc=5",
+      "failure_category": "http_blocked",
+      "http_status": 429,
+      "exception_id": "google_news_redirect",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "event_id": "NEWS_34251dd230",
+      "publisher": "푸드투데이",
+      "domain": "news.google.com",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBaXzhDWUdhVmdXUTF5WE5mSTVodGEyalNoSVZlLTk4QnctZUVFVWlDc0FwOFVaa3ZTbml1MFMyaHhac1BrRFVXSUhjZU1jZWVhRl9EMDhXMjRrLUhwUEotTThLOWtJdw?oc=5",
+      "failure_category": "http_blocked",
+      "http_status": 429,
+      "exception_id": "google_news_redirect",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "event_id": "NEWS_a80eb37d8a",
+      "publisher": "우리뉴스(민영뉴스통신사)",
+      "domain": "news.google.com",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1NSGlSMHFZdHJVUGo4dm8tUGxhM2c5M1dNdVNRSFVDSUswQWFfZWlMRXdYS01DT2J0aGNBV2QyVXQ1R29Ob21MaElOa3lIVFJNcDN5RUtQQTJZRUZiYkdlMlg5NVdGX0p3QWdYQdIBcEFVX3lxTFBadWliQUtHc1dlR1A0RWx0NmtWcmp2SWNFNVF5N09DNkhZVmFPakNNenZYQ0F0Y253WEl6cU5oRkxKaWY4MXhEQ2ZoSEJieVlsQjRHOUkzbXZDbjd4YkxhOFFfOUlSWDQyUTM3UWowVEM?oc=5",
+      "failure_category": "http_blocked",
+      "http_status": 429,
+      "exception_id": "google_news_redirect",
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ],
   "exceptions_path": "app/data/config/original_news_publisher_exceptions.json",
   "notice": "원문 JSON-LD·OpenGraph·meta·time 태그에서 게시일 후보를 수집하고 언론사별 접근 성공률·게시일 발견률·실패 원인을 집계합니다. 원래 published_at은 자동 덮어쓰지 않으며 관리자 검수 근거로만 사용합니다."
 }
