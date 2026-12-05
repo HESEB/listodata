@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T19:14:34Z",
+  "updated_at": "2026-12-05T01:52:51Z",
   "policy": "phase2_evidence_score_v3_sanitized",
   "score_axes": {
     "price": {
@@ -43,16 +43,16 @@
     {
       "id": "BEEF",
       "name": "한우",
-      "signal_score": 58,
+      "signal_score": 45,
       "direction": "hold",
       "status": "판단 유보",
-      "quality_score": 77,
-      "confidence_score": 51,
-      "coverage_rate": 100,
-      "evidence_count": 32,
-      "official_count": 3,
+      "quality_score": 76,
+      "confidence_score": 40,
+      "coverage_rate": 80,
+      "evidence_count": 31,
+      "official_count": 2,
       "direction_counts": {
-        "up": 4,
+        "up": 3,
         "down": 3,
         "neutral": 25,
         "hold": 0
@@ -61,13 +61,12 @@
         "가격",
         "수급/도축",
         "일반",
-        "정책/고시",
-        "질병/방역"
+        "정책/고시"
       ],
       "score_breakdown": {
         "price": 11,
         "supply": 19,
-        "disease": 13,
+        "disease": 0,
         "policy": 6,
         "news": 9
       },
@@ -140,19 +139,12 @@
         "disease": {
           "label": "질병/방역",
           "max_score": 20,
-          "score": 13,
-          "items": 1,
-          "up": 1,
+          "score": 0,
+          "items": 0,
+          "up": 0,
           "down": 0,
           "neutral": 0,
-          "examples": [
-            {
-              "title": "전남 영암 한우 농장 2호 구제역 추가 발생 - 농림축산식품부",
-              "direction": "up",
-              "source_level": 5,
-              "quality_score": 75
-            }
-          ]
+          "examples": []
         },
         "policy": {
           "label": "정책/고시",
@@ -213,7 +205,7 @@
           ]
         }
       },
-      "reason": "수급/도축 19점 + 질병/방역 13점 + 가격 11점 기반, 상방성 자료가 우세",
+      "reason": "수급/도축 19점 + 가격 11점 + 뉴스/수요 9점 기반, 상·하방 자료가 혼재",
       "score_policy": "phase2_evidence_score_v3_sanitized",
       "conflict": {
         "has_conflict": true,
@@ -222,7 +214,7 @@
           "수급/도축",
           "정책/고시"
         ],
-        "memo": "판단 유보 권장 · 충돌축: 수급/도축, 정책/고시 / 유보사유: 상·하방 근거 강충돌"
+        "memo": "판단 유보 권장 · 충돌축: 수급/도축, 정책/고시 / 누락근거: 질병/방역 / 유보사유: 상·하방 근거 강충돌"
       },
       "hold_decision": {
         "should_hold": true,
@@ -231,7 +223,7 @@
         ],
         "recommended_status": "판단 유보",
         "recommended_direction": "hold",
-        "adjusted_confidence": 51
+        "adjusted_confidence": 40
       }
     },
     {
@@ -240,29 +232,28 @@
       "signal_score": 41,
       "direction": "neutral",
       "status": "보합/혼조",
-      "quality_score": 74,
-      "confidence_score": 81,
-      "coverage_rate": 80,
-      "evidence_count": 19,
-      "official_count": 12,
+      "quality_score": 77,
+      "confidence_score": 74,
+      "coverage_rate": 60,
+      "evidence_count": 14,
+      "official_count": 6,
       "direction_counts": {
-        "up": 16,
+        "up": 13,
         "down": 0,
-        "neutral": 3,
+        "neutral": 1,
         "hold": 0
       },
       "coverage_types": [
         "수급/도축",
-        "수요/행사",
         "일반",
         "질병/방역"
       ],
       "score_breakdown": {
         "price": 0,
         "supply": 15,
-        "disease": 19,
+        "disease": 20,
         "policy": 0,
-        "news": 7
+        "news": 6
       },
       "score_breakdown_labels": {
         "price": "가격",
@@ -308,9 +299,9 @@
         "disease": {
           "label": "질병/방역",
           "max_score": 20,
-          "score": 19,
-          "items": 14,
-          "up": 14,
+          "score": 20,
+          "items": 11,
+          "up": 11,
           "down": 0,
           "neutral": 0,
           "examples": [
@@ -321,16 +312,16 @@
               "quality_score": 81
             },
             {
-              "title": "아프리카돼지열병(ASF) 방역대책 추진현황 261202 18시기준 - 경기도뉴스포털",
+              "title": "안성 죽산면 돼지농가 구제역 발생…긴급 방역 총력 - 뉴데일리 경기",
               "direction": "up",
               "source_level": 3,
               "quality_score": 81
             },
             {
-              "title": "아프리카돼지열병 등 가축전염병 방역을 위하여 양돈농장에서 준수해야 할 방역기준 변경 공고(2026-622호) - 농림축산식품부",
+              "title": "아프리카돼지열병(ASF) 방역대책 추진현황 261202 18시기준 - 경기도뉴스포털",
               "direction": "up",
-              "source_level": 5,
-              "quality_score": 100
+              "source_level": 3,
+              "quality_score": 76
             }
           ]
         },
@@ -347,34 +338,22 @@
         "news": {
           "label": "뉴스/수요",
           "max_score": 15,
-          "score": 7,
-          "items": 3,
+          "score": 6,
+          "items": 1,
           "up": 0,
           "down": 0,
-          "neutral": 3,
+          "neutral": 1,
           "examples": [
             {
               "title": "전국한우협회, 연말 앞두고 '한우 등심 특가전' 개최 - 팜인사이트",
               "direction": "neutral",
               "source_level": 4,
               "quality_score": 70
-            },
-            {
-              "title": "스페인산 급증·독일산 반등… 유럽산 돈육 공세 - 한돈뉴스",
-              "direction": "neutral",
-              "source_level": 3,
-              "quality_score": 51
-            },
-            {
-              "title": "[사설] 농업생산액 1·2위를 다투는데…왜 ‘한돈인의 날’은 없을까? - 돼지와사람",
-              "direction": "neutral",
-              "source_level": 3,
-              "quality_score": 51
             }
           ]
         }
       },
-      "reason": "질병/방역 19점 + 수급/도축 15점 + 뉴스/수요 7점 기반, 상방성 자료가 우세",
+      "reason": "질병/방역 20점 + 수급/도축 15점 + 뉴스/수요 6점 기반, 상방성 자료가 우세",
       "score_policy": "phase2_evidence_score_v3_sanitized",
       "conflict": {
         "has_conflict": false,
@@ -387,33 +366,32 @@
         "reasons": [],
         "recommended_status": "보합/혼조",
         "recommended_direction": "neutral",
-        "adjusted_confidence": 81
+        "adjusted_confidence": 74
       }
     },
     {
       "id": "POULTRY",
       "name": "계육",
-      "signal_score": 24,
-      "direction": "down",
-      "status": "하방 가능성",
-      "quality_score": 75,
-      "confidence_score": 68,
-      "coverage_rate": 40,
-      "evidence_count": 50,
-      "official_count": 19,
+      "signal_score": 19,
+      "direction": "hold",
+      "status": "판단 유보",
+      "quality_score": 76,
+      "confidence_score": 61,
+      "coverage_rate": 20,
+      "evidence_count": 57,
+      "official_count": 24,
       "direction_counts": {
-        "up": 49,
-        "down": 1,
+        "up": 57,
+        "down": 0,
         "neutral": 0,
         "hold": 0
       },
       "coverage_types": [
-        "수급/도축",
         "질병/방역"
       ],
       "score_breakdown": {
         "price": 0,
-        "supply": 5,
+        "supply": 0,
         "disease": 19,
         "policy": 0,
         "news": 0
@@ -439,26 +417,19 @@
         "supply": {
           "label": "수급/도축",
           "max_score": 25,
-          "score": 5,
-          "items": 1,
+          "score": 0,
+          "items": 0,
           "up": 0,
-          "down": 1,
+          "down": 0,
           "neutral": 0,
-          "examples": [
-            {
-              "title": "육계값 하락에 치킨업계 ‘숨통’…“가격보다 수급 안정” - 데일리한국",
-              "direction": "down",
-              "source_level": 3,
-              "quality_score": 51
-            }
-          ]
+          "examples": []
         },
         "disease": {
           "label": "질병/방역",
           "max_score": 20,
           "score": 19,
-          "items": 49,
-          "up": 49,
+          "items": 57,
+          "up": 57,
           "down": 0,
           "neutral": 0,
           "examples": [
@@ -469,16 +440,16 @@
               "quality_score": 100
             },
             {
-              "title": "고병원성 AI 11건·구제역 21건 발생…농식품부 차관, 충북 방역현장 점검 - 헤럴드경제",
+              "title": "농식품부 차관, 충북서 AI·구제역 방역 점검…\"백신접종 철저\" - 뉴시스",
               "direction": "up",
               "source_level": 5,
               "quality_score": 100
             },
             {
-              "title": "농식품부 차관, 충북서 AI·구제역 방역 점검…\"백신접종 철저\" - 뉴시스",
+              "title": "김종구 농식차관, 충북 찾아 AI·구제역 방역대책 점검 - 아주경제",
               "direction": "up",
-              "source_level": 5,
-              "quality_score": 100
+              "source_level": 3,
+              "quality_score": 81
             }
           ]
         },
@@ -503,22 +474,23 @@
           "examples": []
         }
       },
-      "reason": "질병/방역 19점 + 수급/도축 5점 기반, 상방성 자료가 우세",
+      "reason": "질병/방역 19점 기반, 상방성 자료가 우세",
       "score_policy": "phase2_evidence_score_v3_sanitized",
       "conflict": {
         "has_conflict": false,
         "severity": "low",
         "axes": [],
-        "memo": "주의 필요 · 누락근거: 가격, 정책/고시, 뉴스/수요 / 유보사유: 주요 근거축 다수 누락"
+        "memo": "판단 유보 권장 · 누락근거: 가격, 수급/도축, 정책/고시, 뉴스/수요 / 유보사유: 커버리지 부족, 주요 근거축 다수 누락"
       },
       "hold_decision": {
-        "should_hold": false,
+        "should_hold": true,
         "reasons": [
+          "커버리지 부족",
           "주요 근거축 다수 누락"
         ],
-        "recommended_status": "하방 가능성",
-        "recommended_direction": "down",
-        "adjusted_confidence": 68
+        "recommended_status": "판단 유보",
+        "recommended_direction": "hold",
+        "adjusted_confidence": 61
       }
     },
     {
@@ -527,13 +499,13 @@
       "signal_score": 18,
       "direction": "hold",
       "status": "판단 유보",
-      "quality_score": 70,
-      "confidence_score": 44,
+      "quality_score": 71,
+      "confidence_score": 51,
       "coverage_rate": 20,
-      "evidence_count": 27,
-      "official_count": 2,
+      "evidence_count": 30,
+      "official_count": 4,
       "direction_counts": {
-        "up": 27,
+        "up": 30,
         "down": 0,
         "neutral": 0,
         "hold": 0
@@ -580,28 +552,28 @@
           "label": "질병/방역",
           "max_score": 20,
           "score": 18,
-          "items": 27,
-          "up": 27,
+          "items": 30,
+          "up": 30,
           "down": 0,
           "neutral": 0,
           "examples": [
             {
-              "title": "나주 세지면 오리농장 H5N9 고병원성 AI 확진·방역 비상 돌입 - 공감신문",
-              "direction": "up",
-              "source_level": 3,
-              "quality_score": 76
-            },
-            {
-              "title": "나주시, 세지면 오리농장 고병원성 AI 확진…긴급 방역 총력 - 데일리스포츠한국",
-              "direction": "up",
-              "source_level": 3,
-              "quality_score": 76
-            },
-            {
               "title": "전남광주 나주시, 세지면 오리농장 AI 확진…방역 총력 대응 - https://www.theleader.co.kr/",
               "direction": "up",
               "source_level": 3,
-              "quality_score": 76
+              "quality_score": 71
+            },
+            {
+              "title": "나주, 세지면 오리농장 고병원성 AI 확진 - 서울일보",
+              "direction": "up",
+              "source_level": 3,
+              "quality_score": 71
+            },
+            {
+              "title": "나주시, 세지면 오리농장 고병원성 AI 확진 - 아이뉴스24",
+              "direction": "up",
+              "source_level": 3,
+              "quality_score": 71
             }
           ]
         },
@@ -642,24 +614,24 @@
         ],
         "recommended_status": "판단 유보",
         "recommended_direction": "hold",
-        "adjusted_confidence": 44
+        "adjusted_confidence": 51
       }
     },
     {
       "id": "EGG",
       "name": "계란",
-      "signal_score": 49,
+      "signal_score": 52,
       "direction": "neutral",
       "status": "보합/혼조",
       "quality_score": 72,
-      "confidence_score": 66,
+      "confidence_score": 72,
       "coverage_rate": 80,
-      "evidence_count": 18,
-      "official_count": 2,
+      "evidence_count": 29,
+      "official_count": 4,
       "direction_counts": {
-        "up": 6,
-        "down": 7,
-        "neutral": 5,
+        "up": 12,
+        "down": 8,
+        "neutral": 9,
         "hold": 0
       },
       "coverage_types": [
@@ -673,7 +645,7 @@
         "supply": 10,
         "disease": 18,
         "policy": 0,
-        "news": 10
+        "news": 13
       },
       "score_breakdown_labels": {
         "price": "가격",
@@ -687,10 +659,10 @@
           "label": "가격",
           "max_score": 30,
           "score": 11,
-          "items": 8,
+          "items": 12,
           "up": 1,
-          "down": 3,
-          "neutral": 4,
+          "down": 5,
+          "neutral": 6,
           "examples": [
             {
               "title": "‘착한 가격에 착한 나눔까지’ 태안군 착한가격업소, 200만 원 상당 계란 100판 기탁 - 뉴스21 통신",
@@ -705,10 +677,10 @@
               "quality_score": 81
             },
             {
-              "title": "\"또 올랐네\" 울산 계란값 한달새 13.5% 급등 - 경상일보",
-              "direction": "up",
-              "source_level": 3,
-              "quality_score": 76
+              "title": "[기자시각] 계란 할인, 모자랄 때 말고 남을 때 - 축산경제신문",
+              "direction": "down",
+              "source_level": 2,
+              "quality_score": 69
             }
           ]
         },
@@ -716,9 +688,9 @@
           "label": "수급/도축",
           "max_score": 25,
           "score": 10,
-          "items": 5,
+          "items": 4,
           "up": 1,
-          "down": 4,
+          "down": 3,
           "neutral": 0,
           "examples": [
             {
@@ -737,7 +709,7 @@
               "title": "산란계 사육 증가…계란 가격 하락 전망 - 연합뉴스",
               "direction": "down",
               "source_level": 3,
-              "quality_score": 81
+              "quality_score": 76
             }
           ]
         },
@@ -745,28 +717,28 @@
           "label": "질병/방역",
           "max_score": 20,
           "score": 18,
-          "items": 3,
-          "up": 3,
+          "items": 9,
+          "up": 9,
           "down": 0,
           "neutral": 0,
           "examples": [
             {
-              "title": "산란계 늘어 12월 계란값 내림세…AI 확산은 변수 : 경제 - 재경일보",
+              "title": "계란 한 판 6000원대로 떨어졌는데…AI에 다시 오를라 - 뉴시스",
               "direction": "up",
               "source_level": 3,
               "quality_score": 81
             },
             {
-              "title": "계란 가격 담합·AI 방역까지…농식품부 정책 ‘도마 위’ - 축산신문",
+              "title": "산란계 늘어 12월 계란값 내림세…AI 확산은 변수 : 경제 - 재경일보",
               "direction": "up",
-              "source_level": 5,
-              "quality_score": 75
+              "source_level": 3,
+              "quality_score": 76
             },
             {
-              "title": "알림소식 > 보도자료 > 인천 강화 산란계농장에서 고병원성 조류인플루엔자 발생에 따라 방역관리 강화 - 농림축산식품부",
+              "title": "산지 계란값 떨어지는데 소비자가격은 지난해보다 비싸…고병원성 AI 변수 - 강원도민일보",
               "direction": "up",
-              "source_level": 5,
-              "quality_score": 82
+              "source_level": 3,
+              "quality_score": 65
             }
           ]
         },
@@ -783,11 +755,11 @@
         "news": {
           "label": "뉴스/수요",
           "max_score": 15,
-          "score": 10,
-          "items": 2,
+          "score": 13,
+          "items": 4,
           "up": 1,
           "down": 0,
-          "neutral": 1,
+          "neutral": 3,
           "examples": [
             {
               "title": "계란값 42% 폭등에도 “계란 구매는 줄지 않은\" 1년 - 브런치",
@@ -800,47 +772,52 @@
               "direction": "up",
               "source_level": 3,
               "quality_score": 71
+            },
+            {
+              "title": "계란 한 판, 다시 7000원대 - 경향신문",
+              "direction": "neutral",
+              "source_level": 3,
+              "quality_score": 65
             }
           ]
         }
       },
-      "reason": "질병/방역 18점 + 가격 11점 + 수급/도축 10점 기반, 하방성 자료가 우세",
+      "reason": "질병/방역 18점 + 뉴스/수요 13점 + 가격 11점 기반, 상방성 자료가 우세",
       "score_policy": "phase2_evidence_score_v3_sanitized",
       "conflict": {
         "has_conflict": true,
         "severity": "medium",
         "axes": [
-          "가격"
+          "수급/도축"
         ],
-        "memo": "주의 필요 · 충돌축: 가격 / 누락근거: 정책/고시"
+        "memo": "주의 필요 · 충돌축: 수급/도축 / 누락근거: 정책/고시"
       },
       "hold_decision": {
         "should_hold": false,
         "reasons": [],
         "recommended_status": "보합/혼조",
         "recommended_direction": "neutral",
-        "adjusted_confidence": 56
+        "adjusted_confidence": 62
       }
     },
     {
       "id": "OTHER",
       "name": "기타",
-      "signal_score": 66,
-      "direction": "up",
-      "status": "상방 가능성",
-      "quality_score": 78,
-      "confidence_score": 90,
+      "signal_score": 53,
+      "direction": "neutral",
+      "status": "보합/혼조",
+      "quality_score": 81,
+      "confidence_score": 91,
       "coverage_rate": 100,
-      "evidence_count": 28,
-      "official_count": 25,
+      "evidence_count": 24,
+      "official_count": 23,
       "direction_counts": {
-        "up": 13,
+        "up": 12,
         "down": 0,
-        "neutral": 15,
+        "neutral": 12,
         "hold": 0
       },
       "coverage_types": [
-        "가격",
         "수급/도축",
         "수요/행사",
         "일반",
@@ -848,11 +825,11 @@
         "질병/방역"
       ],
       "score_breakdown": {
-        "price": 9,
-        "supply": 19,
-        "disease": 19,
+        "price": 0,
+        "supply": 18,
+        "disease": 20,
         "policy": 6,
-        "news": 13
+        "news": 9
       },
       "score_breakdown_labels": {
         "price": "가격",
@@ -865,26 +842,19 @@
         "price": {
           "label": "가격",
           "max_score": 30,
-          "score": 9,
-          "items": 1,
+          "score": 0,
+          "items": 0,
           "up": 0,
           "down": 0,
-          "neutral": 1,
-          "examples": [
-            {
-              "title": "“계속되는 축산물 가격담합 시비 끝낸다” - 농축유통신문",
-              "direction": "neutral",
-              "source_level": 3,
-              "quality_score": 51
-            }
-          ]
+          "neutral": 0,
+          "examples": []
         },
         "supply": {
           "label": "수급/도축",
           "max_score": 25,
-          "score": 19,
-          "items": 3,
-          "up": 3,
+          "score": 18,
+          "items": 2,
+          "up": 2,
           "down": 0,
           "neutral": 0,
           "examples": [
@@ -899,24 +869,24 @@
               "direction": "up",
               "source_level": 4,
               "quality_score": 70
-            },
-            {
-              "title": "송옥주 의원, 축산물 담합 시비 없는 수급조절 법제화 추진 - 식품저널 foodnews",
-              "direction": "up",
-              "source_level": 3,
-              "quality_score": 51
             }
           ]
         },
         "disease": {
           "label": "질병/방역",
           "max_score": 20,
-          "score": 19,
-          "items": 7,
-          "up": 7,
+          "score": 20,
+          "items": 10,
+          "up": 10,
           "down": 0,
           "neutral": 0,
           "examples": [
+            {
+              "title": "고병원성 조류독감 확산 차단…지방정부 방역·재난관리 역량 결집 - 대한민국 정책브리핑",
+              "direction": "up",
+              "source_level": 5,
+              "quality_score": 82
+            },
             {
               "title": "민간 소독시설 활용 확대로 축산차량 방역체계 현장 중심으로 개선 - 농림축산식품부",
               "direction": "up",
@@ -924,13 +894,7 @@
               "quality_score": 89
             },
             {
-              "title": "(훈령 제619호) 가축전염병 방역협의회 운영규정 - 농림축산식품부",
-              "direction": "up",
-              "source_level": 5,
-              "quality_score": 82
-            },
-            {
-              "title": "공지·공고 > 구제역 백신접종 명령 공고 - 농림축산식품부",
+              "title": "경북 예천 소재 소(牛) 농장 예찰 검사에서 구제역이 확인되어 방역관리 강화 - 농림축산식품부",
               "direction": "up",
               "source_level": 5,
               "quality_score": 82
@@ -963,11 +927,11 @@
         "news": {
           "label": "뉴스/수요",
           "max_score": 15,
-          "score": 13,
-          "items": 15,
-          "up": 3,
+          "score": 9,
+          "items": 10,
+          "up": 0,
           "down": 0,
-          "neutral": 12,
+          "neutral": 10,
           "examples": [
             {
               "title": "농림축산식품부 - - 농림축산식품부",
@@ -990,20 +954,20 @@
           ]
         }
       },
-      "reason": "수급/도축 19점 + 질병/방역 19점 + 뉴스/수요 13점 기반, 상방성 자료가 우세",
+      "reason": "질병/방역 20점 + 수급/도축 18점 + 뉴스/수요 9점 기반, 상방성 자료가 우세",
       "score_policy": "phase2_evidence_score_v3_sanitized",
       "conflict": {
         "has_conflict": false,
         "severity": "none",
         "axes": [],
-        "memo": "충돌 또는 판단 유보 요인 없음"
+        "memo": "주의 필요 · 누락근거: 가격"
       },
       "hold_decision": {
         "should_hold": false,
         "reasons": [],
-        "recommended_status": "상방 가능성",
-        "recommended_direction": "up",
-        "adjusted_confidence": 90
+        "recommended_status": "보합/혼조",
+        "recommended_direction": "neutral",
+        "adjusted_confidence": 91
       }
     }
   ],
