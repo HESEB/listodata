@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-17T06:05:51Z",
+  "updated_at": "2026-12-17T13:21:04Z",
   "policy": "phase5_market_memory_v2",
   "notice": "과거 신호 변동, 이벤트 캘린더, 현재 시장신호를 연결한 시장 메모리입니다. 가격 예측이 아니라 구매 판단 보조자료입니다.",
   "summary": {
     "memory_event_count": 160,
     "species_with_cases": 6,
-    "calendar_linked_count": 91,
+    "calendar_linked_count": 92,
     "similar_case_count": 0
   },
   "species": [
     {
       "id": "BEEF",
       "name": "한우",
-      "event_count": 42,
+      "event_count": 43,
       "jump_count": 23,
-      "drop_count": 19,
+      "drop_count": 20,
       "avg_jump_change": 17.1,
-      "avg_drop_change": -19.6,
-      "latest_signal_score": 54,
+      "avg_drop_change": -19.3,
+      "latest_signal_score": 43,
       "latest_status": "보합/혼조",
-      "current_confidence": 64,
+      "current_confidence": 63,
       "current_conflict": "none",
       "top_cases": [
         {
@@ -183,9 +183,9 @@
       "drop_count": 16,
       "avg_jump_change": 17.7,
       "avg_drop_change": -17.7,
-      "latest_signal_score": 50,
+      "latest_signal_score": 51,
       "latest_status": "보합/혼조",
-      "current_confidence": 78,
+      "current_confidence": 80,
       "current_conflict": "none",
       "top_cases": [
         {
@@ -781,10 +781,10 @@
       "drop_count": 13,
       "avg_jump_change": 22.3,
       "avg_drop_change": -19.7,
-      "latest_signal_score": 51,
-      "latest_status": "판단 유보",
-      "current_confidence": 54,
-      "current_conflict": "high",
+      "latest_signal_score": 55,
+      "latest_status": "보합/혼조",
+      "current_confidence": 72,
+      "current_conflict": "medium",
       "top_cases": [
         {
           "date": "2026-09-18",
@@ -972,16 +972,16 @@
           "memory_id": "EGG_2026-11-25_signal_drop_m22"
         }
       ],
-      "memory_note": "계란 현재 판단 유보 상태로, 과거 사례보다 최신 공식자료 보강 우선"
+      "memory_note": "계란은 과거 변동 사례를 보조 참고자료로 활용"
     },
     {
       "id": "OTHER",
       "name": "기타",
-      "event_count": 35,
+      "event_count": 34,
       "jump_count": 17,
-      "drop_count": 18,
+      "drop_count": 17,
       "avg_jump_change": 21.0,
-      "avg_drop_change": -20.7,
+      "avg_drop_change": -21.2,
       "latest_signal_score": 46,
       "latest_status": "판단 유보",
       "current_confidence": 65,
@@ -1063,20 +1063,6 @@
   ],
   "similar_cases": [],
   "items": [
-    {
-      "date": "2026-09-13",
-      "species": "OTHER",
-      "name": "기타",
-      "event_type": "signal_drop",
-      "change": -12,
-      "from_score": 41,
-      "to_score": 29,
-      "memo": "기타 신호 -12.0점 변동",
-      "event_type_label": "신호 하락",
-      "nearby_calendar_events": [],
-      "purchase_implication": "기타 하방 신호가 확대된 사례로, 추가 비축보다 필요 물량 중심 운영 검토 필요",
-      "memory_id": "OTHER_2026-09-13_signal_drop_m12"
-    },
     {
       "date": "2026-09-14",
       "species": "OTHER",
@@ -5310,6 +5296,48 @@
       ],
       "purchase_implication": "계란 상방 신호가 확대된 사례로, 단기 견적 재확인 및 운영 물량 선확보 검토 필요 / 인접 이벤트: 정부 수입·할당관세·가격안정 정책 확인 / 변동폭 큼",
       "memory_id": "EGG_2026-12-11_signal_jump_19"
+    },
+    {
+      "date": "2026-12-17",
+      "species": "BEEF",
+      "name": "한우",
+      "event_type": "signal_drop",
+      "event_type_label": "신호 하락",
+      "change": -13,
+      "from_score": 56,
+      "to_score": 43,
+      "confidence_score": 63,
+      "conflict_severity": "none",
+      "memo": "한우 신호 -13.0점 변동",
+      "source": "signal_history",
+      "nearby_calendar_events": [
+        {
+          "event_id": "HANWOO_SUPPORT_PROGRAM",
+          "title": "한우자조금·정부 지원사업 확인",
+          "event_type": "policy_support",
+          "event_type_label": "정책/지원",
+          "date_start": "2026-07-01",
+          "date_end": "2026-12-31",
+          "impact_direction": "down",
+          "impact_level": 4,
+          "distance_days": 14,
+          "purchase_check": "원료육 차액지원·홍보비 지원·협약 조건·증빙 요건 확인"
+        },
+        {
+          "event_id": "GOV_POLICY_CHECK_MONTHLY",
+          "title": "정부 수입·할당관세·가격안정 정책 확인",
+          "event_type": "policy_check",
+          "event_type_label": "정책 확인",
+          "date_start": "2026-07-01",
+          "date_end": "2026-12-31",
+          "impact_direction": "mixed",
+          "impact_level": 3,
+          "distance_days": 14,
+          "purchase_check": "농식품부 정책·수입 확대·가격안정 대책·할당관세 발표 여부 월 1회 확인"
+        }
+      ],
+      "purchase_implication": "한우 하방 신호가 확대된 사례로, 추가 비축보다 필요 물량 중심 운영 검토 필요 / 인접 이벤트: 한우자조금·정부 지원사업 확인",
+      "memory_id": "BEEF_2026-12-17_signal_drop_m13"
     }
   ],
   "inputs": {
