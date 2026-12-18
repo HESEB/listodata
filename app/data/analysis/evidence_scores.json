@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T16:20:53Z",
+  "updated_at": "2026-12-18T21:13:04Z",
   "policy": "phase2_evidence_score_v3_sanitized",
   "score_axes": {
     "price": {
@@ -43,32 +43,33 @@
     {
       "id": "BEEF",
       "name": "한우",
-      "signal_score": 41,
+      "signal_score": 58,
       "direction": "neutral",
       "status": "보합/혼조",
-      "quality_score": 65,
-      "confidence_score": 57,
-      "coverage_rate": 80,
-      "evidence_count": 27,
+      "quality_score": 67,
+      "confidence_score": 65,
+      "coverage_rate": 100,
+      "evidence_count": 26,
       "official_count": 0,
       "direction_counts": {
-        "up": 3,
+        "up": 5,
         "down": 3,
-        "neutral": 21,
+        "neutral": 18,
         "hold": 0
       },
       "coverage_types": [
         "가격",
         "수급/도축",
         "일반",
-        "정책/고시"
+        "정책/고시",
+        "질병/방역"
       ],
       "score_breakdown": {
-        "price": 10,
-        "supply": 18,
-        "disease": 0,
-        "policy": 5,
-        "news": 8
+        "price": 11,
+        "supply": 22,
+        "disease": 10,
+        "policy": 6,
+        "news": 9
       },
       "score_breakdown_labels": {
         "price": "가격",
@@ -81,11 +82,11 @@
         "price": {
           "label": "가격",
           "max_score": 30,
-          "score": 10,
-          "items": 9,
+          "score": 11,
+          "items": 8,
           "up": 0,
           "down": 3,
-          "neutral": 6,
+          "neutral": 5,
           "examples": [
             {
               "title": "전통시장 먹거리, 마트보다 18.3% 저렴…굴·한우 가격 차이 커 - 동아일보",
@@ -110,12 +111,18 @@
         "supply": {
           "label": "수급/도축",
           "max_score": 25,
-          "score": 18,
-          "items": 3,
-          "up": 3,
+          "score": 22,
+          "items": 4,
+          "up": 4,
           "down": 0,
           "neutral": 0,
           "examples": [
+            {
+              "title": "한우 도매가격 15% 상승…내년에도 소고기 수급 불안 우려 - 재경일보",
+              "direction": "up",
+              "source_level": 3,
+              "quality_score": 81
+            },
             {
               "title": "도축두수 감소…내년 한우가격 강세 전망 - 축산신문",
               "direction": "up",
@@ -127,34 +134,41 @@
               "direction": "up",
               "source_level": 3,
               "quality_score": 65
-            },
-            {
-              "title": "한우값 왜 오르나? 돼지고기 공급은?…축평원, 축산물 수급정보 한눈에 - 머니투데이",
-              "direction": "up",
-              "source_level": 3,
-              "quality_score": 58
             }
           ]
         },
         "disease": {
           "label": "질병/방역",
           "max_score": 20,
-          "score": 0,
-          "items": 0,
-          "up": 0,
+          "score": 10,
+          "items": 1,
+          "up": 1,
           "down": 0,
           "neutral": 0,
-          "examples": []
+          "examples": [
+            {
+              "title": "“내 소, 언제 팔아야 가장 돈 될까?”…한우농장 경영 패러다임 바꾸는 ‘한우 비서’ - 푸드아이콘",
+              "direction": "up",
+              "source_level": 3,
+              "quality_score": 58
+            }
+          ]
         },
         "policy": {
           "label": "정책/고시",
           "max_score": 10,
-          "score": 5,
-          "items": 3,
+          "score": 6,
+          "items": 4,
           "up": 0,
           "down": 0,
-          "neutral": 3,
+          "neutral": 4,
           "examples": [
+            {
+              "title": "한우·한돈고기 수출 확대 '제도개선·지원효율화를' - 축산신문",
+              "direction": "neutral",
+              "source_level": 3,
+              "quality_score": 81
+            },
             {
               "title": "쇠고기 수입 역대 최대 전망…한우업계 긴장 - 축산신문",
               "direction": "neutral",
@@ -166,23 +180,17 @@
               "direction": "neutral",
               "source_level": 3,
               "quality_score": 71
-            },
-            {
-              "title": "“직거래판매장 지원 재개…한우 유통구조 개선 기대” - 축산신문",
-              "direction": "neutral",
-              "source_level": 2,
-              "quality_score": 53
             }
           ]
         },
         "news": {
           "label": "뉴스/수요",
           "max_score": 15,
-          "score": 8,
-          "items": 12,
+          "score": 9,
+          "items": 9,
           "up": 0,
           "down": 0,
-          "neutral": 12,
+          "neutral": 9,
           "examples": [
             {
               "title": "[12. 18] 소 · 돼지 엇갈린 마트 운명…한우 20% 오를 때 삼겹살 2% 찔끔 - 르데스크",
@@ -205,35 +213,35 @@
           ]
         }
       },
-      "reason": "수급/도축 18점 + 가격 10점 + 뉴스/수요 8점 기반, 상·하방 자료가 혼재",
+      "reason": "수급/도축 22점 + 가격 11점 + 질병/방역 10점 기반, 상방성 자료가 우세",
       "score_policy": "phase2_evidence_score_v3_sanitized",
       "conflict": {
         "has_conflict": false,
         "severity": "none",
         "axes": [],
-        "memo": "주의 필요 · 누락근거: 질병/방역"
+        "memo": "충돌 또는 판단 유보 요인 없음"
       },
       "hold_decision": {
         "should_hold": false,
         "reasons": [],
         "recommended_status": "보합/혼조",
         "recommended_direction": "neutral",
-        "adjusted_confidence": 57
+        "adjusted_confidence": 65
       }
     },
     {
       "id": "PORK",
       "name": "돈육",
-      "signal_score": 50,
+      "signal_score": 54,
       "direction": "neutral",
       "status": "보합/혼조",
       "quality_score": 75,
-      "confidence_score": 82,
-      "coverage_rate": 80,
-      "evidence_count": 35,
+      "confidence_score": 89,
+      "coverage_rate": 100,
+      "evidence_count": 34,
       "official_count": 7,
       "direction_counts": {
-        "up": 30,
+        "up": 29,
         "down": 1,
         "neutral": 4,
         "hold": 0
@@ -242,13 +250,14 @@
         "가격",
         "수급/도축",
         "일반",
+        "정책/고시",
         "질병/방역"
       ],
       "score_breakdown": {
         "price": 7,
         "supply": 12,
         "disease": 19,
-        "policy": 0,
+        "policy": 4,
         "news": 12
       },
       "score_breakdown_labels": {
@@ -297,8 +306,8 @@
           "label": "질병/방역",
           "max_score": 20,
           "score": 19,
-          "items": 28,
-          "up": 28,
+          "items": 27,
+          "up": 27,
           "down": 0,
           "neutral": 0,
           "examples": [
@@ -309,7 +318,7 @@
               "quality_score": 81
             },
             {
-              "title": "“구제역 청정 경남, 빈틈없이 지킨다” 경남도, 충북 돼지농장 구제역 추가 발생에 긴급 방역 강화 - 경남도민뉴스",
+              "title": "“구제역 청정 경남, 빈틈없이 지킨다” 경남도, 충북 돼지농장 구제역 추가 발생에 긴급 방역 강화 - 타임뉴스",
               "direction": "up",
               "source_level": 3,
               "quality_score": 81
@@ -325,21 +334,28 @@
         "policy": {
           "label": "정책/고시",
           "max_score": 10,
-          "score": 0,
-          "items": 0,
+          "score": 4,
+          "items": 1,
           "up": 0,
           "down": 0,
-          "neutral": 0,
-          "examples": []
+          "neutral": 1,
+          "examples": [
+            {
+              "title": "한우·한돈고기 수출 확대 '제도개선·지원효율화를' - 축산신문",
+              "direction": "neutral",
+              "source_level": 3,
+              "quality_score": 81
+            }
+          ]
         },
         "news": {
           "label": "뉴스/수요",
           "max_score": 15,
           "score": 12,
-          "items": 5,
+          "items": 4,
           "up": 1,
           "down": 0,
-          "neutral": 4,
+          "neutral": 3,
           "examples": [
             {
               "title": "[12. 18] 소 · 돼지 엇갈린 마트 운명…한우 20% 오를 때 삼겹살 2% 찔끔 - 르데스크",
@@ -368,14 +384,14 @@
         "has_conflict": false,
         "severity": "none",
         "axes": [],
-        "memo": "주의 필요 · 누락근거: 정책/고시"
+        "memo": "충돌 또는 판단 유보 요인 없음"
       },
       "hold_decision": {
         "should_hold": false,
         "reasons": [],
         "recommended_status": "보합/혼조",
         "recommended_direction": "neutral",
-        "adjusted_confidence": 82
+        "adjusted_confidence": 89
       }
     },
     {
@@ -387,10 +403,10 @@
       "quality_score": 77,
       "confidence_score": 58,
       "coverage_rate": 60,
-      "evidence_count": 35,
-      "official_count": 23,
+      "evidence_count": 33,
+      "official_count": 20,
       "direction_counts": {
-        "up": 32,
+        "up": 30,
         "down": 2,
         "neutral": 1,
         "hold": 0
@@ -452,8 +468,8 @@
           "label": "질병/방역",
           "max_score": 20,
           "score": 19,
-          "items": 32,
-          "up": 31,
+          "items": 30,
+          "up": 29,
           "down": 1,
           "neutral": 0,
           "examples": [
@@ -691,17 +707,17 @@
     {
       "id": "EGG",
       "name": "계란",
-      "signal_score": 45,
+      "signal_score": 44,
       "direction": "hold",
       "status": "판단 유보",
-      "quality_score": 66,
-      "confidence_score": 62,
+      "quality_score": 64,
+      "confidence_score": 58,
       "coverage_rate": 100,
       "evidence_count": 24,
-      "official_count": 5,
+      "official_count": 4,
       "direction_counts": {
-        "up": 11,
-        "down": 5,
+        "up": 10,
+        "down": 6,
         "neutral": 8,
         "hold": 0
       },
@@ -715,7 +731,7 @@
       "score_breakdown": {
         "price": 10,
         "supply": 10,
-        "disease": 17,
+        "disease": 16,
         "policy": 0,
         "news": 8
       },
@@ -760,9 +776,9 @@
           "label": "수급/도축",
           "max_score": 25,
           "score": 10,
-          "items": 5,
-          "up": 2,
-          "down": 3,
+          "items": 7,
+          "up": 3,
+          "down": 4,
           "neutral": 0,
           "examples": [
             {
@@ -788,9 +804,9 @@
         "disease": {
           "label": "질병/방역",
           "max_score": 20,
-          "score": 17,
-          "items": 10,
-          "up": 9,
+          "score": 16,
+          "items": 8,
+          "up": 7,
           "down": 1,
           "neutral": 0,
           "examples": [
@@ -854,7 +870,7 @@
           ]
         }
       },
-      "reason": "질병/방역 17점 + 가격 10점 + 수급/도축 10점 기반, 상방성 자료가 우세",
+      "reason": "질병/방역 16점 + 가격 10점 + 수급/도축 10점 기반, 상방성 자료가 우세",
       "score_policy": "phase2_evidence_score_v3_sanitized",
       "conflict": {
         "has_conflict": true,
@@ -869,16 +885,16 @@
           {
             "axis": "supply",
             "label": "수급/도축",
-            "items": 5,
+            "items": 7,
             "has_conflict": true,
             "severity": "high",
             "dominant_direction": "down",
             "weighted_direction": {
-              "up": 8.0,
-              "down": 11.58,
+              "up": 11.52,
+              "down": 14.34,
               "neutral": 0.0
             },
-            "conflict_ratio": 0.69,
+            "conflict_ratio": 0.8,
             "examples": {
               "up": [
                 {
@@ -888,6 +904,14 @@
                   "quality_score": 100,
                   "source_level": 5,
                   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE13clF5LWthc0duYlZxRHNZd2VvOHY5TGJfUmFYaWxMTHhvWWNHY2Y5aFhwUjV0WnNVcF9GblVma1E2czdnMHVNeU4yWjVRM01ILW9uTy13YWE2OUVxakI2YlZ0cTA3bnlHUGprYQ?oc=5"
+                },
+                {
+                  "title": "[기로에 선 축산업… 2026년 결산 / 양계] 공급난 이어 가격 급락… 농가 시름 - 축산경제신문",
+                  "source": "축산경제신문",
+                  "direction": "up",
+                  "quality_score": 71,
+                  "source_level": 3,
+                  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE11Nmx4N1F3dVk0eF91d2Q3VXcyUHNJYTN6bnlidnQzYTF2My12Vk91c21Yd0pCVEo4cDVDSDJjT0lhVWZyeFlnOG94WllVRXFSYTMtSE5lYWVKZ21TTm1VNnNRNExNQWgtbHpoWi1B0gFyQVVfeXFMTmMwMjhpR194TWpWSUk4LWlCT3dDNV81Ylc2X19sdmhJbzVHcnM3eUtHZXV5alNmMjZTa2hzNWdmQkdlQ3M4dGpHVzlNcEVkVnNvUzl6TVZ3M3NtZFJ1cm5iaWJ6bHprQUUtQUtjRlowaFJR?oc=5"
                 },
                 {
                   "title": "계란가공품 무관세 추진…산란계농가 경영악화 우려 - 축산신문",
@@ -934,7 +958,7 @@
         ],
         "recommended_status": "판단 유보",
         "recommended_direction": "hold",
-        "adjusted_confidence": 62
+        "adjusted_confidence": 58
       }
     },
     {
@@ -946,10 +970,10 @@
       "quality_score": 77,
       "confidence_score": 83,
       "coverage_rate": 80,
-      "evidence_count": 21,
-      "official_count": 20,
+      "evidence_count": 22,
+      "official_count": 21,
       "direction_counts": {
-        "up": 12,
+        "up": 13,
         "down": 1,
         "neutral": 8,
         "hold": 0
@@ -1012,8 +1036,8 @@
           "label": "질병/방역",
           "max_score": 20,
           "score": 19,
-          "items": 8,
-          "up": 8,
+          "items": 9,
+          "up": 9,
           "down": 0,
           "neutral": 0,
           "examples": [
