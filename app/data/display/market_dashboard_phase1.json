@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-19T13:20:51Z",
+  "updated_at": "2026-12-19T18:31:46Z",
   "notice": "Phase 2 Display Layer 초안입니다. 기존 market_dashboard.json은 별도로 유지됩니다.",
   "species": [
     {
       "id": "BEEF",
       "name": "한우",
-      "signal_score": 48,
+      "signal_score": 46,
       "direction": "neutral",
       "status": "보합/혼조",
-      "quality_score": 69,
-      "confidence_score": 62,
+      "quality_score": 67,
+      "confidence_score": 61,
       "coverage_rate": 80,
-      "evidence_count": 28,
+      "evidence_count": 31,
       "official_count": 1,
       "direction_counts": {
-        "up": 4,
-        "down": 4,
-        "neutral": 20,
+        "up": 7,
+        "down": 2,
+        "neutral": 22,
         "hold": 0
       },
       "coverage_types": [
@@ -26,8 +26,8 @@
         "정책/고시"
       ],
       "score_breakdown": {
-        "price": 11,
-        "supply": 22,
+        "price": 10,
+        "supply": 21,
         "disease": 0,
         "policy": 6,
         "news": 9
@@ -43,18 +43,12 @@
         "price": {
           "label": "가격",
           "max_score": 30,
-          "score": 11,
-          "items": 9,
+          "score": 10,
+          "items": 8,
           "up": 0,
-          "down": 4,
-          "neutral": 5,
+          "down": 2,
+          "neutral": 6,
           "examples": [
-            {
-              "title": "[주말 장보기] 이마트 방어회 반값·롯데마트 한우 50% 할인…크리스마스 선물 행사도 풍성 - 키즈맘",
-              "direction": "down",
-              "source_level": 2,
-              "quality_score": 69
-            },
             {
               "title": "전통시장 먹거리, 마트보다 18.3% 저렴…굴·한우 가격 차이 커 - 동아일보",
               "direction": "neutral",
@@ -66,15 +60,21 @@
               "direction": "neutral",
               "source_level": 3,
               "quality_score": 76
+            },
+            {
+              "title": "\"삼겹살·한우 40% 할인에 라면 할인전\"…이마트, 연말 공략 - 한국경제",
+              "direction": "down",
+              "source_level": 2,
+              "quality_score": 64
             }
           ]
         },
         "supply": {
           "label": "수급/도축",
           "max_score": 25,
-          "score": 22,
-          "items": 4,
-          "up": 4,
+          "score": 21,
+          "items": 7,
+          "up": 7,
           "down": 0,
           "neutral": 0,
           "examples": [
@@ -141,10 +141,10 @@
           "label": "뉴스/수요",
           "max_score": 15,
           "score": 9,
-          "items": 11,
+          "items": 12,
           "up": 0,
           "down": 0,
-          "neutral": 11,
+          "neutral": 12,
           "examples": [
             {
               "title": "[12. 18] 소 · 돼지 엇갈린 마트 운명…한우 20% 오를 때 삼겹살 2% 찔끔 - 르데스크",
@@ -167,35 +167,36 @@
           ]
         }
       },
-      "reason": "수급/도축 22점 + 가격 11점 + 뉴스/수요 9점 기반, 상·하방 자료가 혼재",
+      "reason": "수급/도축 21점 + 가격 10점 + 뉴스/수요 9점 기반, 상방성 자료가 우세",
       "score_policy": "phase2_evidence_score_v3_sanitized"
     },
     {
       "id": "PORK",
       "name": "돈육",
-      "signal_score": 42,
+      "signal_score": 55,
       "direction": "neutral",
       "status": "보합/혼조",
-      "quality_score": 77,
-      "confidence_score": 81,
-      "coverage_rate": 80,
-      "evidence_count": 28,
-      "official_count": 6,
+      "quality_score": 73,
+      "confidence_score": 77,
+      "coverage_rate": 100,
+      "evidence_count": 30,
+      "official_count": 3,
       "direction_counts": {
-        "up": 23,
+        "up": 22,
         "down": 1,
-        "neutral": 4,
+        "neutral": 7,
         "hold": 0
       },
       "coverage_types": [
         "가격",
+        "수급/도축",
         "일반",
         "정책/고시",
         "질병/방역"
       ],
       "score_breakdown": {
         "price": 7,
-        "supply": 0,
+        "supply": 13,
         "disease": 19,
         "policy": 4,
         "news": 12
@@ -228,19 +229,32 @@
         "supply": {
           "label": "수급/도축",
           "max_score": 25,
-          "score": 0,
-          "items": 0,
-          "up": 0,
+          "score": 13,
+          "items": 2,
+          "up": 2,
           "down": 0,
           "neutral": 0,
-          "examples": []
+          "examples": [
+            {
+              "title": "한우값 왜 오르나? 돼지고기 공급은?…축평원, 축산물 수급정보 한눈에 - 머니투데이",
+              "direction": "up",
+              "source_level": 3,
+              "quality_score": 51
+            },
+            {
+              "title": "도드람, 돼지 도축시장 점유율 7.3%·M/S 5.2%...한돈시장 독보적 1위 견고 - 한국농촌경제신문",
+              "direction": "up",
+              "source_level": 3,
+              "quality_score": 51
+            }
+          ]
         },
         "disease": {
           "label": "질병/방역",
           "max_score": 20,
           "score": 19,
-          "items": 22,
-          "up": 22,
+          "items": 19,
+          "up": 19,
           "down": 0,
           "neutral": 0,
           "examples": [
@@ -257,7 +271,7 @@
               "quality_score": 81
             },
             {
-              "title": "충북도, 청주·충주 등 돼지농장서 구제역 양성축 발생 - 글로컬타임스",
+              "title": "“구제역 충북도 뚫었다”…청주·충주 돼지농장 2곳서 확인 - 농민신문",
               "direction": "up",
               "source_level": 3,
               "quality_score": 81
@@ -285,10 +299,10 @@
           "label": "뉴스/수요",
           "max_score": 15,
           "score": 12,
-          "items": 4,
+          "items": 7,
           "up": 1,
           "down": 0,
-          "neutral": 3,
+          "neutral": 6,
           "examples": [
             {
               "title": "[12. 18] 소 · 돼지 엇갈린 마트 운명…한우 20% 오를 때 삼겹살 2% 찔끔 - 르데스크",
@@ -303,7 +317,7 @@
               "quality_score": 65
             },
             {
-              "title": "한우 마리당 70만 원 손실에 한돈 덤핑까지…축산유통업계 ‘경영 한계’ - 팜인사이트",
+              "title": "한우 집에서 먹어도 1인분에 5만원…스테이크 포기하고 삼겹살 구웠다 - 헤럴드경제",
               "direction": "neutral",
               "source_level": 3,
               "quality_score": 65
@@ -311,35 +325,36 @@
           ]
         }
       },
-      "reason": "질병/방역 19점 + 뉴스/수요 12점 + 가격 7점 기반, 상방성 자료가 우세",
+      "reason": "질병/방역 19점 + 수급/도축 13점 + 뉴스/수요 12점 기반, 상방성 자료가 우세",
       "score_policy": "phase2_evidence_score_v3_sanitized"
     },
     {
       "id": "POULTRY",
       "name": "계육",
-      "signal_score": 32,
+      "signal_score": 31,
       "direction": "down",
       "status": "하방 가능성",
-      "quality_score": 78,
-      "confidence_score": 69,
-      "coverage_rate": 40,
-      "evidence_count": 34,
-      "official_count": 22,
+      "quality_score": 75,
+      "confidence_score": 75,
+      "coverage_rate": 60,
+      "evidence_count": 26,
+      "official_count": 12,
       "direction_counts": {
-        "up": 33,
-        "down": 1,
-        "neutral": 0,
+        "up": 23,
+        "down": 2,
+        "neutral": 1,
         "hold": 0
       },
       "coverage_types": [
         "수급/도축",
+        "정책/고시",
         "질병/방역"
       ],
       "score_breakdown": {
         "price": 0,
-        "supply": 13,
+        "supply": 9,
         "disease": 19,
-        "policy": 0,
+        "policy": 3,
         "news": 0
       },
       "score_breakdown_labels": {
@@ -363,10 +378,10 @@
         "supply": {
           "label": "수급/도축",
           "max_score": 25,
-          "score": 13,
-          "items": 2,
+          "score": 9,
+          "items": 3,
           "up": 1,
-          "down": 1,
+          "down": 2,
           "neutral": 0,
           "examples": [
             {
@@ -380,6 +395,12 @@
               "direction": "up",
               "source_level": 3,
               "quality_score": 65
+            },
+            {
+              "title": "육계값 하락에 치킨업계 ‘숨통’…“가격보다 수급 안정” - 데일리한국",
+              "direction": "down",
+              "source_level": 3,
+              "quality_score": 51
             }
           ]
         },
@@ -387,8 +408,8 @@
           "label": "질병/방역",
           "max_score": 20,
           "score": 19,
-          "items": 32,
-          "up": 32,
+          "items": 22,
+          "up": 22,
           "down": 0,
           "neutral": 0,
           "examples": [
@@ -415,12 +436,19 @@
         "policy": {
           "label": "정책/고시",
           "max_score": 10,
-          "score": 0,
-          "items": 0,
+          "score": 3,
+          "items": 1,
           "up": 0,
           "down": 0,
-          "neutral": 0,
-          "examples": []
+          "neutral": 1,
+          "examples": [
+            {
+              "title": "하림 닭고기 소비 증가에도 못 웃어, 정호석 값싼 수입산에 맞설 묘수 찾기 고전 - 비즈니스포스트",
+              "direction": "neutral",
+              "source_level": 3,
+              "quality_score": 51
+            }
+          ]
         },
         "news": {
           "label": "뉴스/수요",
@@ -433,22 +461,22 @@
           "examples": []
         }
       },
-      "reason": "질병/방역 19점 + 수급/도축 13점 기반, 상방성 자료가 우세",
+      "reason": "질병/방역 19점 + 수급/도축 9점 + 정책/고시 3점 기반, 상방성 자료가 우세",
       "score_policy": "phase2_evidence_score_v3_sanitized"
     },
     {
       "id": "DUCK",
       "name": "오리",
-      "signal_score": 19,
+      "signal_score": 15,
       "direction": "hold",
       "status": "판단 유보",
-      "quality_score": 79,
-      "confidence_score": 58,
+      "quality_score": 82,
+      "confidence_score": 50,
       "coverage_rate": 20,
-      "evidence_count": 7,
-      "official_count": 5,
+      "evidence_count": 2,
+      "official_count": 2,
       "direction_counts": {
-        "up": 7,
+        "up": 2,
         "down": 0,
         "neutral": 0,
         "hold": 0
@@ -459,7 +487,7 @@
       "score_breakdown": {
         "price": 0,
         "supply": 0,
-        "disease": 19,
+        "disease": 15,
         "policy": 0,
         "news": 0
       },
@@ -494,26 +522,20 @@
         "disease": {
           "label": "질병/방역",
           "max_score": 20,
-          "score": 19,
-          "items": 7,
-          "up": 7,
+          "score": 15,
+          "items": 2,
+          "up": 2,
           "down": 0,
           "neutral": 0,
           "examples": [
             {
-              "title": "장흥서 고병원성 AI 확진…오리 입식·출하 기간 단축 - 영암열린신문",
-              "direction": "up",
-              "source_level": 3,
-              "quality_score": 76
-            },
-            {
-              "title": "진천 종오리농장 AI 방역대 해제…발생 33일만 - 연합뉴스",
-              "direction": "up",
-              "source_level": 3,
-              "quality_score": 71
-            },
-            {
               "title": "알림소식 > 보도자료 > 전남광주통합특별시 나주 육용오리농장 고병원성 조류인플루엔자 발생에 따라 방역관리 강화 - 농림축산식품부",
+              "direction": "up",
+              "source_level": 5,
+              "quality_score": 82
+            },
+            {
+              "title": "알림소식 > 보도자료 > 전남광주통합특별시 나주 육용오리 농장에서 H5형 조류인플루엔자 항원 확인 - 농림축산식품부",
               "direction": "up",
               "source_level": 5,
               "quality_score": 82
@@ -541,24 +563,24 @@
           "examples": []
         }
       },
-      "reason": "질병/방역 19점 기반, 상방성 자료가 우세",
+      "reason": "질병/방역 15점 기반, 상방성 자료가 우세",
       "score_policy": "phase2_evidence_score_v3_sanitized"
     },
     {
       "id": "EGG",
       "name": "계란",
-      "signal_score": 48,
+      "signal_score": 46,
       "direction": "neutral",
       "status": "보합/혼조",
-      "quality_score": 66,
-      "confidence_score": 80,
+      "quality_score": 63,
+      "confidence_score": 72,
       "coverage_rate": 100,
-      "evidence_count": 28,
-      "official_count": 5,
+      "evidence_count": 31,
+      "official_count": 3,
       "direction_counts": {
-        "up": 11,
-        "down": 7,
-        "neutral": 10,
+        "up": 12,
+        "down": 8,
+        "neutral": 11,
         "hold": 0
       },
       "coverage_types": [
@@ -570,8 +592,8 @@
       ],
       "score_breakdown": {
         "price": 10,
-        "supply": 10,
-        "disease": 17,
+        "supply": 9,
+        "disease": 16,
         "policy": 3,
         "news": 8
       },
@@ -615,10 +637,10 @@
         "supply": {
           "label": "수급/도축",
           "max_score": 25,
-          "score": 10,
-          "items": 7,
-          "up": 3,
-          "down": 4,
+          "score": 9,
+          "items": 9,
+          "up": 4,
+          "down": 5,
           "neutral": 0,
           "examples": [
             {
@@ -644,7 +666,7 @@
         "disease": {
           "label": "질병/방역",
           "max_score": 20,
-          "score": 17,
+          "score": 16,
           "items": 8,
           "up": 8,
           "down": 0,
@@ -691,10 +713,10 @@
           "label": "뉴스/수요",
           "max_score": 15,
           "score": 8,
-          "items": 3,
+          "items": 4,
           "up": 0,
           "down": 0,
-          "neutral": 3,
+          "neutral": 4,
           "examples": [
             {
               "title": "“국산 계란, 고물가 시대 국민 장바구니 지킨다” - 농업인신문",
@@ -717,34 +739,36 @@
           ]
         }
       },
-      "reason": "질병/방역 17점 + 가격 10점 + 수급/도축 10점 기반, 상방성 자료가 우세",
+      "reason": "질병/방역 16점 + 가격 10점 + 수급/도축 9점 기반, 상방성 자료가 우세",
       "score_policy": "phase2_evidence_score_v3_sanitized"
     },
     {
       "id": "OTHER",
       "name": "기타",
-      "signal_score": 29,
-      "direction": "down",
-      "status": "하방 가능성",
-      "quality_score": 78,
-      "confidence_score": 76,
-      "coverage_rate": 60,
-      "evidence_count": 14,
-      "official_count": 14,
+      "signal_score": 57,
+      "direction": "neutral",
+      "status": "보합/혼조",
+      "quality_score": 70,
+      "confidence_score": 86,
+      "coverage_rate": 100,
+      "evidence_count": 18,
+      "official_count": 12,
       "direction_counts": {
-        "up": 8,
+        "up": 13,
         "down": 1,
-        "neutral": 5,
+        "neutral": 4,
         "hold": 0
       },
       "coverage_types": [
+        "가격",
+        "수급/도축",
         "수요/행사",
         "일반",
         "질병/방역"
       ],
       "score_breakdown": {
-        "price": 0,
-        "supply": 0,
+        "price": 9,
+        "supply": 19,
         "disease": 19,
         "policy": 0,
         "news": 10
@@ -760,29 +784,55 @@
         "price": {
           "label": "가격",
           "max_score": 30,
-          "score": 0,
-          "items": 0,
+          "score": 9,
+          "items": 1,
           "up": 0,
           "down": 0,
-          "neutral": 0,
-          "examples": []
+          "neutral": 1,
+          "examples": [
+            {
+              "title": "“계속되는 축산물 가격담합 시비 끝낸다” - 농축유통신문",
+              "direction": "neutral",
+              "source_level": 3,
+              "quality_score": 51
+            }
+          ]
         },
         "supply": {
           "label": "수급/도축",
           "max_score": 25,
-          "score": 0,
-          "items": 0,
-          "up": 0,
+          "score": 19,
+          "items": 6,
+          "up": 6,
           "down": 0,
           "neutral": 0,
-          "examples": []
+          "examples": [
+            {
+              "title": "축산물품질평가원, 축산유통정보 다봄’ 통해 주요 축종별 월간 수급 동향 정보 제공 - 축산정보뉴스",
+              "direction": "up",
+              "source_level": 5,
+              "quality_score": 75
+            },
+            {
+              "title": "축산물수급관리·축산자조금 관련 예산 증액 절실 - 농축유통신문",
+              "direction": "up",
+              "source_level": 4,
+              "quality_score": 63
+            },
+            {
+              "title": "송옥주, ‘축산물 수급조절·물가관리법’ 대표발의…담합 논란 막는다 - 아이뉴스24",
+              "direction": "up",
+              "source_level": 3,
+              "quality_score": 51
+            }
+          ]
         },
         "disease": {
           "label": "질병/방역",
           "max_score": 20,
           "score": 19,
-          "items": 7,
-          "up": 7,
+          "items": 6,
+          "up": 6,
           "down": 0,
           "neutral": 0,
           "examples": [
@@ -793,13 +843,13 @@
               "quality_score": 82
             },
             {
-              "title": "구제역 백신접종 명령 공고 - 농림축산식품부",
+              "title": "알림소식 > 보도자료 > 가축전염병의 선제적 차단과 확산방지를 위한 K-가축방역 개선대책 마련 - 농림축산식품부",
               "direction": "up",
               "source_level": 5,
               "quality_score": 75
             },
             {
-              "title": "알림소식 > 보도자료 > 가축전염병의 선제적 차단과 확산방지를 위한 K-가축방역 개선대책 마련 - 농림축산식품부",
+              "title": "알림소식 > 보도자료 > 겨울철 가축전염병 예방을 위한 특별방역대책점검회의 개최 - 농림축산식품부",
               "direction": "up",
               "source_level": 5,
               "quality_score": 75
@@ -820,10 +870,10 @@
           "label": "뉴스/수요",
           "max_score": 15,
           "score": 10,
-          "items": 7,
+          "items": 5,
           "up": 1,
           "down": 1,
-          "neutral": 5,
+          "neutral": 3,
           "examples": [
             {
               "title": "K2WebWizard - 농림축산식품부",
@@ -838,15 +888,15 @@
               "quality_score": 82
             },
             {
-              "title": "일일 발생·검출 현황 - - 농림축산식품부",
+              "title": "보도자료 > 겨울철 가축전염병 비상대응 체계로 전환,추가 발생 선제적 차단 총력 - 농림축산식품부",
               "direction": "up",
               "source_level": 5,
-              "quality_score": 82
+              "quality_score": 75
             }
           ]
         }
       },
-      "reason": "질병/방역 19점 + 뉴스/수요 10점 기반, 상방성 자료가 우세",
+      "reason": "수급/도축 19점 + 질병/방역 19점 + 뉴스/수요 10점 기반, 상방성 자료가 우세",
       "score_policy": "phase2_evidence_score_v3_sanitized"
     }
   ]
