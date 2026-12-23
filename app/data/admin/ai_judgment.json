@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T02:31:33Z",
+  "updated_at": "2026-12-23T10:19:58Z",
   "policy": "phase7_ai_judgment_layer_v2",
   "engine_type": "explainable_dss_synthesis",
   "is_llm": false,
@@ -8,28 +8,35 @@
     "species_count": 5,
     "ready_count": 0,
     "hold_count": 5,
-    "changed_count": 3
+    "changed_count": 4
   },
   "changes": [
     {
       "species": "BEEF",
       "label": "한우/우육",
       "reasons": [
-        "충돌강도 none → low"
+        "충돌강도 low → none"
+      ]
+    },
+    {
+      "species": "PORK",
+      "label": "돈육",
+      "reasons": [
+        "충돌강도 none → medium"
       ]
     },
     {
       "species": "POULTRY",
       "label": "계육",
       "reasons": [
-        "충돌강도 high → medium"
+        "충돌강도 medium → none"
       ]
     },
     {
       "species": "EGG",
       "label": "계란",
       "reasons": [
-        "충돌강도 medium → high"
+        "충돌강도 high → none"
       ]
     }
   ],
@@ -50,25 +57,25 @@
         "secondary_basis": [
           {
             "type": "evidence_support",
-            "name": "질병/방역",
-            "signal": 14,
+            "name": "가격",
+            "signal": 28,
             "reason": "Evidence Score 보조근거"
           },
           {
             "type": "evidence_support",
             "name": "수급/도축",
-            "signal": 13,
+            "signal": 23,
             "reason": "Evidence Score 보조근거"
           },
           {
             "type": "evidence_support",
-            "name": "가격",
-            "signal": 0,
+            "name": "질병/방역",
+            "signal": 19,
             "reason": "Evidence Score 보조근거"
           }
         ],
         "gate": "HOLD 우선",
-        "conflict_note": "판단 유보 권장 · 누락근거: 가격, 정책/고시, 뉴스/수요 / 유보사유: 공식자료 부족, 주요 근거축 다수 누락",
+        "conflict_note": "주의 필요 · 누락근거: 정책/고시",
         "why_this_action": [
           "공식 데이터 커버리지 부족",
           "공식 데이터 품질 부족",
@@ -85,54 +92,54 @@
       "key_signals": [
         {
           "type": "evidence_support",
-          "name": "질병/방역",
-          "signal": 14,
+          "name": "가격",
+          "signal": 28,
           "reason": "Evidence Score 보조근거"
         },
         {
           "type": "evidence_support",
           "name": "수급/도축",
-          "signal": 13,
+          "signal": 23,
           "reason": "Evidence Score 보조근거"
         },
         {
           "type": "evidence_support",
-          "name": "가격",
-          "signal": 0,
+          "name": "질병/방역",
+          "signal": 19,
           "reason": "Evidence Score 보조근거"
         }
       ],
-      "history_context": "7d 7일 구간 신호 -14.0점 하락, 14d 14일 구간 신호 -35.0점 하락, 30d 30일 구간 신호 -13.0점 하락",
+      "history_context": "7d 7일 구간 신호 혼조, 14d 14일 구간 신호 혼조, 30d 30일 구간 신호 혼조",
       "trend_windows": [
         {
           "window": "7d",
-          "direction": "down",
-          "change": -14,
-          "memo": "7일 구간 신호 -14.0점 하락"
+          "direction": "mixed",
+          "change": 38,
+          "memo": "7일 구간 신호 혼조"
         },
         {
           "window": "14d",
-          "direction": "down",
-          "change": -35,
-          "memo": "14일 구간 신호 -35.0점 하락"
+          "direction": "mixed",
+          "change": 17,
+          "memo": "14일 구간 신호 혼조"
         },
         {
           "window": "30d",
-          "direction": "down",
-          "change": -13,
-          "memo": "30일 구간 신호 -13.0점 하락"
+          "direction": "mixed",
+          "change": 39,
+          "memo": "30일 구간 신호 혼조"
         }
       ],
       "conflict": {
         "has_conflict": false,
-        "severity": "low",
+        "severity": "none",
         "axes": []
       },
       "change": {
         "changed": true,
-        "previous_updated_at": "2026-12-22T22:06:44Z",
+        "previous_updated_at": "2026-12-23T02:31:33Z",
         "reasons": [
-          "충돌강도 none → low"
+          "충돌강도 low → none"
         ],
         "confidence_delta": 0.0,
         "coverage_delta": 0.0
@@ -160,25 +167,25 @@
         "secondary_basis": [
           {
             "type": "evidence_support",
-            "name": "질병/방역",
-            "signal": 19,
+            "name": "가격",
+            "signal": 26,
             "reason": "Evidence Score 보조근거"
           },
           {
             "type": "evidence_support",
             "name": "수급/도축",
-            "signal": 18,
+            "signal": 19,
             "reason": "Evidence Score 보조근거"
           },
           {
             "type": "evidence_support",
-            "name": "가격",
-            "signal": 8,
+            "name": "질병/방역",
+            "signal": 19,
             "reason": "Evidence Score 보조근거"
           }
         ],
         "gate": "HOLD 우선",
-        "conflict_note": "충돌 또는 판단 유보 요인 없음",
+        "conflict_note": "주의 필요 · 충돌축: 가격 / 누락근거: 정책/고시",
         "why_this_action": [
           "공식 데이터 커버리지 부족",
           "공식 데이터 품질 부족",
@@ -195,54 +202,56 @@
       "key_signals": [
         {
           "type": "evidence_support",
-          "name": "질병/방역",
-          "signal": 19,
+          "name": "가격",
+          "signal": 26,
           "reason": "Evidence Score 보조근거"
         },
         {
           "type": "evidence_support",
           "name": "수급/도축",
-          "signal": 18,
+          "signal": 19,
           "reason": "Evidence Score 보조근거"
         },
         {
           "type": "evidence_support",
-          "name": "가격",
-          "signal": 8,
+          "name": "질병/방역",
+          "signal": 19,
           "reason": "Evidence Score 보조근거"
         }
       ],
-      "history_context": "7d 7일 구간 신호 변화 제한적, 14d 14일 구간 신호 혼조, 30d 30일 구간 신호 -8.0점 하락",
+      "history_context": "7d 7일 구간 신호 +23.0점 상승, 14d 14일 구간 신호 혼조, 30d 30일 구간 신호 혼조",
       "trend_windows": [
         {
           "window": "7d",
-          "direction": "neutral",
-          "change": 7,
-          "memo": "7일 구간 신호 변화 제한적"
+          "direction": "up",
+          "change": 23,
+          "memo": "7일 구간 신호 +23.0점 상승"
         },
         {
           "window": "14d",
           "direction": "mixed",
-          "change": 9,
+          "change": 25,
           "memo": "14일 구간 신호 혼조"
         },
         {
           "window": "30d",
-          "direction": "down",
-          "change": -8,
-          "memo": "30일 구간 신호 -8.0점 하락"
+          "direction": "mixed",
+          "change": 8,
+          "memo": "30일 구간 신호 혼조"
         }
       ],
       "conflict": {
-        "has_conflict": false,
-        "severity": "none",
-        "axes": []
+        "has_conflict": true,
+        "severity": "medium",
+        "axes": [
+          "가격"
+        ]
       },
       "change": {
-        "changed": false,
-        "previous_updated_at": "2026-12-22T22:06:44Z",
+        "changed": true,
+        "previous_updated_at": "2026-12-23T02:31:33Z",
         "reasons": [
-          "변화 없음"
+          "충돌강도 none → medium"
         ],
         "confidence_delta": 0.0,
         "coverage_delta": 0.0
@@ -276,19 +285,19 @@
           },
           {
             "type": "evidence_support",
-            "name": "가격",
-            "signal": 18,
+            "name": "수급/도축",
+            "signal": 12,
             "reason": "Evidence Score 보조근거"
           },
           {
             "type": "evidence_support",
-            "name": "수급/도축",
-            "signal": 16,
+            "name": "뉴스/수요",
+            "signal": 4,
             "reason": "Evidence Score 보조근거"
           }
         ],
         "gate": "HOLD 우선",
-        "conflict_note": "주의 필요 · 충돌축: 수급/도축",
+        "conflict_note": "주의 필요 · 누락근거: 가격, 정책/고시",
         "why_this_action": [
           "공식 데이터 커버리지 부족",
           "공식 데이터 품질 부족",
@@ -311,50 +320,48 @@
         },
         {
           "type": "evidence_support",
-          "name": "가격",
-          "signal": 18,
+          "name": "수급/도축",
+          "signal": 12,
           "reason": "Evidence Score 보조근거"
         },
         {
           "type": "evidence_support",
-          "name": "수급/도축",
-          "signal": 16,
+          "name": "뉴스/수요",
+          "signal": 4,
           "reason": "Evidence Score 보조근거"
         }
       ],
-      "history_context": "7d 7일 구간 신호 혼조, 14d 14일 구간 신호 혼조, 30d 30일 구간 신호 혼조",
+      "history_context": "7d 7일 구간 신호 변화 제한적, 14d 14일 구간 신호 변화 제한적, 30d 30일 구간 신호 -8.0점 하락",
       "trend_windows": [
         {
           "window": "7d",
-          "direction": "mixed",
-          "change": 25,
-          "memo": "7일 구간 신호 혼조"
+          "direction": "neutral",
+          "change": -1,
+          "memo": "7일 구간 신호 변화 제한적"
         },
         {
           "window": "14d",
-          "direction": "mixed",
-          "change": 32,
-          "memo": "14일 구간 신호 혼조"
+          "direction": "neutral",
+          "change": 6,
+          "memo": "14일 구간 신호 변화 제한적"
         },
         {
           "window": "30d",
-          "direction": "mixed",
-          "change": 18,
-          "memo": "30일 구간 신호 혼조"
+          "direction": "down",
+          "change": -8,
+          "memo": "30일 구간 신호 -8.0점 하락"
         }
       ],
       "conflict": {
-        "has_conflict": true,
-        "severity": "medium",
-        "axes": [
-          "수급/도축"
-        ]
+        "has_conflict": false,
+        "severity": "none",
+        "axes": []
       },
       "change": {
         "changed": true,
-        "previous_updated_at": "2026-12-22T22:06:44Z",
+        "previous_updated_at": "2026-12-23T02:31:33Z",
         "reasons": [
-          "충돌강도 high → medium"
+          "충돌강도 medium → none"
         ],
         "confidence_delta": 0.0,
         "coverage_delta": 0.0
@@ -462,7 +469,7 @@
       },
       "change": {
         "changed": false,
-        "previous_updated_at": "2026-12-22T22:06:44Z",
+        "previous_updated_at": "2026-12-23T02:31:33Z",
         "reasons": [
           "변화 없음"
         ],
@@ -492,25 +499,25 @@
         "secondary_basis": [
           {
             "type": "evidence_support",
-            "name": "질병/방역",
-            "signal": 15,
-            "reason": "Evidence Score 보조근거"
-          },
-          {
-            "type": "evidence_support",
             "name": "수급/도축",
-            "signal": 9,
+            "signal": 21,
             "reason": "Evidence Score 보조근거"
           },
           {
             "type": "evidence_support",
-            "name": "뉴스/수요",
-            "signal": 4,
+            "name": "질병/방역",
+            "signal": 17,
+            "reason": "Evidence Score 보조근거"
+          },
+          {
+            "type": "evidence_support",
+            "name": "가격",
+            "signal": 10,
             "reason": "Evidence Score 보조근거"
           }
         ],
         "gate": "HOLD 우선",
-        "conflict_note": "판단 유보 권장 · 충돌축: 수급/도축 / 누락근거: 가격, 정책/고시 / 유보사유: 상·하방 근거 강충돌",
+        "conflict_note": "주의 필요 · 누락근거: 정책/고시",
         "why_this_action": [
           "공식 데이터 커버리지 부족",
           "공식 데이터 품질 부족",
@@ -527,56 +534,54 @@
       "key_signals": [
         {
           "type": "evidence_support",
-          "name": "질병/방역",
-          "signal": 15,
-          "reason": "Evidence Score 보조근거"
-        },
-        {
-          "type": "evidence_support",
           "name": "수급/도축",
-          "signal": 9,
+          "signal": 21,
           "reason": "Evidence Score 보조근거"
         },
         {
           "type": "evidence_support",
-          "name": "뉴스/수요",
-          "signal": 4,
+          "name": "질병/방역",
+          "signal": 17,
+          "reason": "Evidence Score 보조근거"
+        },
+        {
+          "type": "evidence_support",
+          "name": "가격",
+          "signal": 10,
           "reason": "Evidence Score 보조근거"
         }
       ],
-      "history_context": "7d 7일 구간 신호 -27.0점 하락, 14d 14일 구간 신호 -15.0점 하락, 30d 30일 구간 신호 -38.0점 하락",
+      "history_context": "7d 7일 구간 신호 변화 제한적, 14d 14일 구간 신호 혼조, 30d 30일 구간 신호 -12.0점 하락",
       "trend_windows": [
         {
           "window": "7d",
-          "direction": "down",
-          "change": -27,
-          "memo": "7일 구간 신호 -27.0점 하락"
+          "direction": "neutral",
+          "change": -1,
+          "memo": "7일 구간 신호 변화 제한적"
         },
         {
           "window": "14d",
-          "direction": "down",
-          "change": -15,
-          "memo": "14일 구간 신호 -15.0점 하락"
+          "direction": "mixed",
+          "change": 11,
+          "memo": "14일 구간 신호 혼조"
         },
         {
           "window": "30d",
           "direction": "down",
-          "change": -38,
-          "memo": "30일 구간 신호 -38.0점 하락"
+          "change": -12,
+          "memo": "30일 구간 신호 -12.0점 하락"
         }
       ],
       "conflict": {
-        "has_conflict": true,
-        "severity": "high",
-        "axes": [
-          "수급/도축"
-        ]
+        "has_conflict": false,
+        "severity": "none",
+        "axes": []
       },
       "change": {
         "changed": true,
-        "previous_updated_at": "2026-12-22T22:06:44Z",
+        "previous_updated_at": "2026-12-23T02:31:33Z",
         "reasons": [
-          "충돌강도 medium → high"
+          "충돌강도 high → none"
         ],
         "confidence_delta": 0.0,
         "coverage_delta": 0.0
