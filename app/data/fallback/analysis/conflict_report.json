@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T23:43:16Z",
+  "updated_at": "2026-12-31T06:41:29Z",
   "policy": "phase2_conflict_hold_v1",
   "notice": "상방·하방 근거 충돌, 근거 누락, 신뢰도 부족에 따른 판단 유보 검수 리포트입니다.",
   "summary": {
@@ -19,8 +19,8 @@
         "정책/고시"
       ],
       "hold_reasons": [],
-      "original_confidence": 66,
-      "adjusted_confidence": 66,
+      "original_confidence": 73,
+      "adjusted_confidence": 73,
       "should_hold": false,
       "recommended_status": "상방 가능성",
       "recommended_direction": "up",
@@ -29,41 +29,40 @@
     {
       "id": "PORK",
       "name": "돈육",
-      "has_conflict": false,
-      "conflict_severity": "none",
-      "conflict_axes": [],
+      "has_conflict": true,
+      "conflict_severity": "medium",
+      "conflict_axes": [
+        "가격"
+      ],
       "missing_evidence": [
         "수급/도축",
         "정책/고시"
       ],
       "hold_reasons": [],
-      "original_confidence": 80,
-      "adjusted_confidence": 80,
+      "original_confidence": 73,
+      "adjusted_confidence": 63,
       "should_hold": false,
       "recommended_status": "보합/혼조",
       "recommended_direction": "neutral",
-      "memo": "주의 필요 · 누락근거: 수급/도축, 정책/고시"
+      "memo": "주의 필요 · 충돌축: 가격 / 누락근거: 수급/도축, 정책/고시"
     },
     {
       "id": "POULTRY",
       "name": "계육",
       "has_conflict": false,
-      "conflict_severity": "low",
+      "conflict_severity": "none",
       "conflict_axes": [],
       "missing_evidence": [
-        "가격",
         "정책/고시",
         "뉴스/수요"
       ],
-      "hold_reasons": [
-        "주요 근거축 다수 누락"
-      ],
-      "original_confidence": 66,
-      "adjusted_confidence": 66,
+      "hold_reasons": [],
+      "original_confidence": 73,
+      "adjusted_confidence": 73,
       "should_hold": false,
-      "recommended_status": "하방 가능성",
-      "recommended_direction": "down",
-      "memo": "주의 필요 · 누락근거: 가격, 정책/고시, 뉴스/수요 / 유보사유: 주요 근거축 다수 누락"
+      "recommended_status": "보합/혼조",
+      "recommended_direction": "neutral",
+      "memo": "주의 필요 · 누락근거: 정책/고시, 뉴스/수요"
     },
     {
       "id": "DUCK",
@@ -81,8 +80,8 @@
         "커버리지 부족",
         "주요 근거축 다수 누락"
       ],
-      "original_confidence": 58,
-      "adjusted_confidence": 58,
+      "original_confidence": 59,
+      "adjusted_confidence": 59,
       "should_hold": true,
       "recommended_status": "판단 유보",
       "recommended_direction": "hold",
@@ -91,21 +90,23 @@
     {
       "id": "EGG",
       "name": "계란",
-      "has_conflict": true,
-      "conflict_severity": "medium",
-      "conflict_axes": [
-        "수급/도축"
-      ],
+      "has_conflict": false,
+      "conflict_severity": "low",
+      "conflict_axes": [],
       "missing_evidence": [
-        "정책/고시"
+        "가격",
+        "정책/고시",
+        "뉴스/수요"
       ],
-      "hold_reasons": [],
-      "original_confidence": 73,
-      "adjusted_confidence": 63,
+      "hold_reasons": [
+        "주요 근거축 다수 누락"
+      ],
+      "original_confidence": 59,
+      "adjusted_confidence": 59,
       "should_hold": false,
-      "recommended_status": "보합/혼조",
-      "recommended_direction": "neutral",
-      "memo": "주의 필요 · 충돌축: 수급/도축 / 누락근거: 정책/고시"
+      "recommended_status": "하방 가능성",
+      "recommended_direction": "down",
+      "memo": "주의 필요 · 누락근거: 가격, 정책/고시, 뉴스/수요 / 유보사유: 주요 근거축 다수 누락"
     },
     {
       "id": "OTHER",
@@ -113,16 +114,14 @@
       "has_conflict": false,
       "conflict_severity": "none",
       "conflict_axes": [],
-      "missing_evidence": [
-        "가격"
-      ],
+      "missing_evidence": [],
       "hold_reasons": [],
-      "original_confidence": 91,
-      "adjusted_confidence": 91,
+      "original_confidence": 90,
+      "adjusted_confidence": 90,
       "should_hold": false,
       "recommended_status": "보합/혼조",
       "recommended_direction": "neutral",
-      "memo": "주의 필요 · 누락근거: 가격"
+      "memo": "충돌 또는 판단 유보 요인 없음"
     }
   ],
   "axis_reports": {
@@ -130,18 +129,26 @@
       {
         "axis": "price",
         "label": "가격",
-        "items": 10,
+        "items": 11,
         "has_conflict": false,
         "severity": "none",
         "dominant_direction": "up",
         "weighted_direction": {
-          "up": 19.25,
+          "up": 23.42,
           "down": 4.17,
-          "neutral": 12.12
+          "neutral": 12.44
         },
-        "conflict_ratio": 0.22,
+        "conflict_ratio": 0.18,
         "examples": {
           "up": [
+            {
+              "title": "한우, 내년에도 비싸다…농산 물가 잡았지만 축산물 '상승' - 한국경제",
+              "source": "한국경제",
+              "direction": "up",
+              "quality_score": 81,
+              "source_level": 3,
+              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE91Z3ZlSlVXVzhoWjVBeWd0Y0xnbVQ0dmNod1hxX1ZaLXJxaWROTzVDQkRHaHNIZE96a05GZHB3WHE1SVBDN3VKdHAwWjlNMlEtM09UbGVOM216UQ?oc=5"
+            },
             {
               "title": "한우 가격 1년새 20% 상승, 내년 설 물가 '우려' - 충북일보",
               "source": "충북일보",
@@ -157,14 +164,6 @@
               "quality_score": 65,
               "source_level": 3,
               "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBoWmRZbzdJb1RYX2xEeldsSmJGWlFEUE5KcHZiLTNCZlR3R2Q2b2pDMDJnT0FJYnhqOHpjc2p3aTkzLU1Pc3FiYzZZVWdkY3l5V2lBcEFYcXl1X0lIYTZ1Z1Y2alkyZTQ?oc=5"
-            },
-            {
-              "title": "한우 안심·등심 1년 새 20% 넘게 급등…내년에도 강세 전망 - 서울경제TV",
-              "source": "서울경제TV",
-              "direction": "up",
-              "quality_score": 65,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9DRkI3ZGJHaklhbm5FRDhFN3ZxLUJwU256cTJVZGEtY1ZMM1htSncwZVpNODRWYUJKVUZfV3k2QldKMjZBSzhKRklHckg0aXRMVDBkMEtoQ0FXOUptb0RxQmdLLUI?oc=5"
             }
           ],
           "down": [
@@ -178,6 +177,14 @@
             }
           ],
           "neutral": [
+            {
+              "title": "농산물 가격 내렸어도 고깃값 껑충…한우 내년에도 금값 - 쿠키뉴스",
+              "source": "쿠키뉴스",
+              "direction": "neutral",
+              "quality_score": 81,
+              "source_level": 3,
+              "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1zX3NHQWlrcnFMLUF4MF9uYU1Pd01sRXphMTNtYk5OamM0SlV2SlNwb0R2MC1QMDhheVFNbVBXY1hPblptTTctMGlQa25MaFgzWk9lM0NBSlhyaUFsR290b0RrYw?oc=5"
+            },
             {
               "title": "'한우 한번 먹기 힘드네'…마트 가격표 보고 한숨 나오는 이유 - 한국경제",
               "source": "한국경제",
@@ -193,14 +200,6 @@
               "quality_score": 65,
               "source_level": 3,
               "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1RYjdZN2g1b0FXYU80NWV5ZXI4OXkxVTdlZEFlOERhS2dQNS1lVUFXUXloMVNPVGctNDhEdkFFZXB0RTFmNmhza214RnkxdTltVFQyNUFUUHdZSTTSAWBBVV95cUxNenJlTmNIS0FmYWJrLXhPb2JEZzJmNmVma3VmTnd0aVpjMy1hRk1nel92ZVB0aGg5MzdreGdCbEp5T1c2S3E0QW9TbWV0bk9wWGRzcmxtdjc3b2xCNWRsU2o?oc=5"
-            },
-            {
-              "title": "가격표에 ’화들짝’…20% 뛴 한우 가격, 내년에 더 오른다 - 연합뉴스TV",
-              "source": "연합뉴스TV",
-              "direction": "neutral",
-              "quality_score": 65,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1mU3NFeEQtNDNFUERocHBiVkxFZW9XNlI0aFpYcVdGTVFCRU5aOUFMM1NoMExxZTVJUzVkaXhHN0t4dmpGSUJkaWwzRV90dk5oUDhSYlVkLUhSUkZVYkhiTXh4Zi1JREk?oc=5"
             }
           ]
         },
@@ -209,12 +208,12 @@
       {
         "axis": "supply",
         "label": "수급/도축",
-        "items": 3,
+        "items": 4,
         "has_conflict": false,
         "severity": "none",
         "dominant_direction": "up",
         "weighted_direction": {
-          "up": 11.86,
+          "up": 15.88,
           "down": 0.0,
           "neutral": 0.0
         },
@@ -259,7 +258,7 @@
         "severity": "none",
         "dominant_direction": "up",
         "weighted_direction": {
-          "up": 4.62,
+          "up": 5.0,
           "down": 0.0,
           "neutral": 0.0
         },
@@ -267,12 +266,12 @@
         "examples": {
           "up": [
             {
-              "title": "구제역 전남까지 확산…한우농가 긴장 고조 - 축산신문",
-              "source": "축산신문",
+              "title": "P144 축산방역체계개선방안-0624(OK).hwp - KREI Repository",
+              "source": "KREI Repository",
               "direction": "up",
-              "quality_score": 81,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1aYU5FX3hzT3NiYUNkb3gwQThmSGFkR2dCMUNpNWFzUzlnVnM4QjB4TjhON2FVcC1hRlEzUnY2N0ZEeTRxaWRiWnpZSDVzWTBuQlV1Z2E1d01GN2NGS3pWZ2M2TkM1d3p1?oc=5"
+              "quality_score": 75,
+              "source_level": 5,
+              "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE90WERodjFhMVhzcmhONVdqdEdxcHNRdW1qdm8zNFhMRHBJTmhySmhFREExQ3VXZ1p3NUVpSkRXVHVKNURxVG5xSmxvUHo4X3NOVjFxU2VYdlF4UXJyZTExTHJDUFVWcmpVRzc0eXc4MjBDNEk?oc=5"
             }
           ],
           "down": [],
@@ -303,27 +302,44 @@
       {
         "axis": "news",
         "label": "뉴스/수요",
-        "items": 14,
+        "items": 15,
         "has_conflict": false,
         "severity": "none",
-        "dominant_direction": "neutral",
+        "dominant_direction": "up",
         "weighted_direction": {
-          "up": 0.0,
+          "up": 4.17,
           "down": 0.0,
-          "neutral": 43.07
+          "neutral": 44.32
         },
-        "conflict_ratio": 0,
+        "conflict_ratio": 0.0,
         "examples": {
-          "up": [],
+          "up": [
+            {
+              "title": "올해 농산물값 3.9% 내릴 때 축산물 4.8% 올라…내년 한우값도 강세 전망 - 이데일리",
+              "source": "이데일리",
+              "direction": "up",
+              "quality_score": 81,
+              "source_level": 3,
+              "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWk1jSDV4UlZtNWxxNERKYTRBWjMwS1pkZy1RMVN4SnB6bEZCbjlmYWpPU3o3OElBbi1keFl1N3JESkdTWGtFRXhObnRIbGNNQ2pfQ0UxaklPRWpTdllHZmhWdldjLUVnSHVCd1RXTTRNRFRoTFoycDZaME5yVEFJdQ?oc=5"
+            }
+          ],
           "down": [],
           "neutral": [
             {
-              "title": "문경약돌한우 상생장터 방문객 98.22% 재방문 의향 - 경북일보",
-              "source": "경북일보",
+              "title": "한품축산, 2026 올해의고객만족브랜드대상 한우 축산 전문 부문 1위 수상 - 공감신문",
+              "source": "공감신문",
+              "direction": "neutral",
+              "quality_score": 69,
+              "source_level": 2,
+              "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBYZXBlWDF5TUpyczUxeE9xVS1kOUgzemo1ZUFuYUVrcEx5bGhCNmNMUDJBXzY2c2l6cUNhcnByVmxhR2R1Uzl3UmVlelFPNlplUGJEZDBRMnZnOUpVUVlZcVRrTUl6RlVx?oc=5"
+            },
+            {
+              "title": "소값 고공행진 속, 팔리지 않는 한우 등심 - 농업인신문",
+              "source": "농업인신문",
               "direction": "neutral",
               "quality_score": 81,
               "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBQYmVWRmMwS1E4SHZlMm01bDZIQ3oyb1h1emdKdV93aURDd21pOGFaYVRGZFVWc3dDRUFfVUJfckFoQW56WnBaeHNHTzM4MzBIMUVKNFZUS3N2V1B3RWFWZ1kxQjBFc0lxN1ZtN0Q0dw?oc=5"
+              "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8wZDRaWEp2c2lHbklmQUxzTlNhdk5Jbzgyc0R0TTBYQXFRRUZrTjNMM0dXaVFTR0xENFNUV25pQ3lBNDltR3NsYVhueGU4RTdoUnk4dTkzXy1WSERoMzhPQkV5OVRxV3NJZFVheQ?oc=5"
             },
             {
               "title": "축사 냉방·악취 저감·한우 개량 공로…축산 유공자 7명·1개 단체 포상 - 한국영농신문",
@@ -332,34 +348,26 @@
               "quality_score": 81,
               "source_level": 3,
               "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBwN21RZ1ctTWtGUXZ2MHV0QlNQZ0pFbFRfMFVaNENmMUc0OEtyWkNDMFdlMjJsUWFLRE5JOThxZWRLNU9qU3pYZ3NzQ1Brb1JodWVNNHNJcmluOTFUb3liVDlJZ3ZHUU8wb01NQ3FB?oc=5"
-            },
-            {
-              "title": "69만원짜리 한우 선물세트도 쪼개 담았다…속사정 알고 보니 [트렌드+] - 한국경제",
-              "source": "한국경제",
-              "direction": "neutral",
-              "quality_score": 76,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1nZmlHb2l6QmhSN1dNOEVGbTF6VGVzOTJ1V3pYVU13R0pzWWRTMkNUalA1cGM2d0hVNFVBX2NJUl9QcERqQ01FVlRlUmR1aGFqR1lEVVJfal9IQQ?oc=5"
             }
           ]
         },
-        "memo": "뉴스/수요 축은 중립 또는 보조 근거 중심"
+        "memo": "뉴스/수요 축은 상방 근거 우세"
       }
     ],
     "PORK": [
       {
         "axis": "price",
         "label": "가격",
-        "items": 3,
-        "has_conflict": false,
-        "severity": "none",
+        "items": 4,
+        "has_conflict": true,
+        "severity": "medium",
         "dominant_direction": "up",
         "weighted_direction": {
           "up": 7.7,
-          "down": 0.0,
+          "down": 3.57,
           "neutral": 2.95
         },
-        "conflict_ratio": 0.0,
+        "conflict_ratio": 0.46,
         "examples": {
           "up": [
             {
@@ -379,7 +387,16 @@
               "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1YdV9iQVZqWHRRV3NGbXlPUGtJeUlMdktSR1NVTkFiMkNWUFBDb25OTUVTMGkyYkFRYUhGUUxYS1BVd3d6VmNwX3k0MTdOTHI4em8yWm5nTDJtNG_SAWBBVV95cUxOVFdSSGpnWmFld0g1STBfNGZlNGdlR3JLc1gzc0Y5dXFWSW95YzJoUXRhR3VwbmdVTXRpUVR0OUsyOEkxSnBRbVRqTnlpZXlXc0NacENWenZ4bm51TndKM1c?oc=5"
             }
           ],
-          "down": [],
+          "down": [
+            {
+              "title": "[줌인] 11월 돼지 도매가격 약세 지속 전망 - 농수축산신문",
+              "source": "농수축산신문",
+              "direction": "down",
+              "quality_score": 51,
+              "source_level": 3,
+              "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1WV1dzcl9zSmc2MnNwMHN3NG5maEZ0OXRETUhES0ZaNFpmT0IwSmk0ekk0VXFOOWdvdmZjUHFQanBHOGRaZlVHTW13d3NYa044QUV6SDE4UHdnN3pMazRqd0l0Y0Q4SV9NZ09IOA?oc=5"
+            }
+          ],
           "neutral": [
             {
               "title": "[2027 한돈산업 전망②] 내년 돈가, 상승보다 하락 압력이 더 커 보이는 이유 - 돼지와사람",
@@ -391,7 +408,7 @@
             }
           ]
         },
-        "memo": "가격 축은 상방 근거 우세"
+        "memo": "가격 축에서 상방·하방 근거가 동시에 감지되어 medium 충돌로 분류"
       },
       {
         "axis": "supply",
@@ -416,12 +433,12 @@
       {
         "axis": "disease",
         "label": "질병/방역",
-        "items": 13,
+        "items": 16,
         "has_conflict": false,
         "severity": "none",
         "dominant_direction": "up",
         "weighted_direction": {
-          "up": 60.72,
+          "up": 73.66,
           "down": 0.0,
           "neutral": 0.0
         },
@@ -429,28 +446,28 @@
         "examples": {
           "up": [
             {
+              "title": "경기도, 가평·파주 야생멧돼지 ASF 7건 검출…양돈농가 66곳 방역점검 - www.onulnews.com",
+              "source": "www.onulnews.com",
+              "direction": "up",
+              "quality_score": 81,
+              "source_level": 3,
+              "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5ZUXVwWEk3UlhRdUdIZmdxYk9kSXNmNWRuX1pWNFdFajVzQzJad2NmcHM1ZTVQc2pndHkwbEhTLTdYTE1E?oc=5"
+            },
+            {
+              "title": "아프리카돼지열병(ASF) 방역대책 추진현황 261230 18시기준 - 경기도뉴스포털",
+              "source": "경기도뉴스포털",
+              "direction": "up",
+              "quality_score": 81,
+              "source_level": 3,
+              "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSFVKTlZoUUdvVlJ4Y2RBM1NBNGZZc29EdTh1LWZqbFpXR0hURWM5Q3ZLQ2NhRU1EMk44QzV5VmRpWW43UDNlNm96MTZLZXdXWkUxaXlHWkIwSHQyaV9yVXJmV2FLM1VmUnZsRWhBRmlSUTRiWFcwVVVaWnRtYlk5emYtN20?oc=5"
+            },
+            {
               "title": "30일부터 2주간 전국 종돈장·AI센터 구제역 일제검사…소·염소는 제외 - 돼지와사람",
               "source": "돼지와사람",
               "direction": "up",
               "quality_score": 81,
               "source_level": 3,
               "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB1Tnd4azFJUkZib2ZSVWhaSnJZNEhQNVZGMTlZOG05dEFGd0c2Rk5NVmNtdm1GeVVYTm1GWHpZb2Vjb2VEcm5KWnlHbXRpbUNSUDNuMzNNZHVoQ1g2U2ZyeXVn?oc=5"
-            },
-            {
-              "title": "구제역 방역, 현장은 답답하다…업계 \"정보 공유하고 과학적으로 대응해야\" - 돼지와사람",
-              "source": "돼지와사람",
-              "direction": "up",
-              "quality_score": 81,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9WSmY5SjFBQWhoZUJGMmhXTUxhYUFIcEdGN2NEZ0duU2xCOTk1SXF0cHdPTko2d1I0dFJ3RkhOVGdWejhCaGdkazRLTkVKNjZGd2dZeFJSN0M2U181WVdJcWlB?oc=5"
-            },
-            {
-              "title": "검역본부, '찾아가는 부검 실습교육'으로 ASF 초동 방역 역량 높였다 - 돼지와사람",
-              "source": "돼지와사람",
-              "direction": "up",
-              "quality_score": 81,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5RRERnR2h3LWFQUHQyOXppUHU1eF8xN2tMTHVrTWxSTmdCTEtFWEJnc0NoY0xjTy1QUjVoc3hHOE8wUVBkM3h3MktsbEh2ekZjVms4SEw2bUFvb0NpVW5icVB3?oc=5"
             }
           ],
           "down": [],
@@ -488,13 +505,21 @@
         "weighted_direction": {
           "up": 0.0,
           "down": 0.0,
-          "neutral": 11.66
+          "neutral": 11.7
         },
         "conflict_ratio": 0,
         "examples": {
           "up": [],
           "down": [],
           "neutral": [
+            {
+              "title": "소값 고공행진 속, 팔리지 않는 한우 등심 - 농업인신문",
+              "source": "농업인신문",
+              "direction": "neutral",
+              "quality_score": 81,
+              "source_level": 3,
+              "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8wZDRaWEp2c2lHbklmQUxzTlNhdk5Jbzgyc0R0TTBYQXFRRUZrTjNMM0dXaVFTR0xENFNUV25pQ3lBNDltR3NsYVhueGU4RTdoUnk4dTkzXy1WSERoMzhPQkV5OVRxV3NJZFVheQ?oc=5"
+            },
             {
               "title": "한우 안심·등심 1년 새 20% 넘게 올라…내년에도 고깃값 고공행진 - 강원도민일보",
               "source": "강원도민일보",
@@ -504,20 +529,12 @@
               "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBmczlObmIyYm4wdUtqRFd1YXQxM201cFFid0RoemdrUGpIWGpYdlFKa2lfMTM5WEgza1FQUnZDcHUtQ01HTzBvUHBhMjcwOTg3VHVnTng4S2JQVW42TFNXcFoxV1M5OFlr?oc=5"
             },
             {
-              "title": "한우 안심·등심 더 비싸졌다… 1년 전보다 20% 이상 올라 - 국제신문",
-              "source": "국제신문",
+              "title": "농경연, 2027년 돈가 올해 수준 전망…kg당 5,750~5,950원 - 돼지와사람",
+              "source": "돼지와사람",
               "direction": "neutral",
-              "quality_score": 65,
+              "quality_score": 58,
               "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQZGZrM2ZxdkZ0XzM4ZGxqZW5od1hhRGx3UVUtNlJZRlRFT0hxeUt3ZXNWeU52T3NRTWJkb1ZRMEVjRXRNS1ZCNzY2bFRSSWdKcUpRWU16SFNfSmJ4aGV5dTBLZ1RLM0h6TDMwZk1qalpHc09PWE5vLUw2VHBQeWM1THB6ZkVFV01EMU5KNVd3?oc=5"
-            },
-            {
-              "title": "한우 안심·등심 1년 새 20% ‘껑충’⋯“내년 설 명절까지 오를 듯” - 이투데이",
-              "source": "이투데이",
-              "direction": "neutral",
-              "quality_score": 65,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB1X0Z5ZmtDNGxLV1dzd0E3THU5MDJWcDBVWlQ2aEpZSFA3UXJ5TF9IZFk1QTd3UVFEdzVCT1dQamVCZlNwUGljenU4X0RrSkRQRUJrcg?oc=5"
+              "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE51Q3RRZ2V6UmY1S0p4UHZWamJxTDlHMlhCMFJYcDhhcUZ0R08yLUs4dnZrNThNdndMR3ktTDFBQUN5RG5EUFpnZFMxMDNad0lmY3RsREdTdDVSZEljSGVHbmFn?oc=5"
             }
           ]
         },
@@ -528,22 +545,31 @@
       {
         "axis": "price",
         "label": "가격",
-        "items": 0,
+        "items": 1,
         "has_conflict": false,
         "severity": "none",
-        "dominant_direction": "neutral",
+        "dominant_direction": "down",
         "weighted_direction": {
           "up": 0.0,
-          "down": 0.0,
+          "down": 3.57,
           "neutral": 0.0
         },
-        "conflict_ratio": 0,
+        "conflict_ratio": 0.0,
         "examples": {
           "up": [],
-          "down": [],
+          "down": [
+            {
+              "title": "육계 가격 하락에 치킨 가격도 내려갈까 - 뉴시스",
+              "source": "뉴시스",
+              "direction": "down",
+              "quality_score": 51,
+              "source_level": 3,
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBLaVUxSjQ2QjRvajVKbWczSS1kb01yQnZDQ0RmT3JYVGh5ejVaa1RxR2ZHSkdqZEJMZlExcHFxcmE4WGNoVFVMdWlGS19na1N3dHZYMHRxbGt1ei1fVWZRNA?oc=5"
+            }
+          ],
           "neutral": []
         },
-        "memo": "가격 축은 중립 또는 보조 근거 중심"
+        "memo": "가격 축은 하방 근거 우세"
       },
       {
         "axis": "supply",
@@ -577,12 +603,12 @@
       {
         "axis": "disease",
         "label": "질병/방역",
-        "items": 37,
+        "items": 35,
         "has_conflict": false,
         "severity": "none",
         "dominant_direction": "up",
         "weighted_direction": {
-          "up": 169.71,
+          "up": 163.21,
           "down": 0.0,
           "neutral": 0.0
         },
@@ -590,12 +616,12 @@
         "examples": {
           "up": [
             {
-              "title": "충주시의회 산업건설위원회, 구제역 및 AI 방역초소 격려 방문 - 외교저널",
-              "source": "외교저널",
+              "title": "충주시의회 산업건설위원회, 구제역 및 AI 방역초소 격려 방문 - 프레스뉴스",
+              "source": "프레스뉴스",
               "direction": "up",
               "quality_score": 88,
               "source_level": 4,
-              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE56UWtCZlg5aTN0RlVqSzdFNFYtQnEyRzZqeXhmVzViWUlZbzdUc08yQ1VhMFRrXzVtSUNZYnktRzlEaUdKSnREdFcwME13WV9JRXhSMU1oMG8zeDlxZjdtQ3hvaXE?oc=5"
+              "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5vdThxdmlGYUV2TTZ0UXBXUkdpS1ZaSTh1TklzT1QyN3ZkWEFWT1JkVkZRcHZkeXljYnZOR3NRTVhCWmluSHU1T3k4dzlSdEY1a3fSAVJBVV95cUxOb3U4cXZpRmFFdk02dFFwV1JHaUtWWkk4dU5Jc09UMjd2ZFhBVk9SZFZGUXB2ZHl5Y2J2TkdzUU1YQlppbkh1NU95OHc5UnRGNWt3?oc=5"
             },
             {
               "title": "경기도, 조류인플루엔자 백신 전문가 특강…방역 현장 대응력 높인다 - 이로운넷",
@@ -704,12 +730,12 @@
       {
         "axis": "disease",
         "label": "질병/방역",
-        "items": 20,
+        "items": 17,
         "has_conflict": false,
         "severity": "none",
         "dominant_direction": "up",
         "weighted_direction": {
-          "up": 87.7,
+          "up": 75.62,
           "down": 0.0,
           "neutral": 0.0
         },
@@ -730,15 +756,15 @@
               "direction": "up",
               "quality_score": 71,
               "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1xUkRNODlrd0QzWlNMSERNLWVwdFd0cUdUOU12VmFlbTEtdTI5UTFXYl9td1VGNm9FQnA0U1llQksyT3BvcXZ6bjVhVUFBcUthN3dJa01tc2JDUk1WeGREclNxYzU3UQ?oc=5"
+              "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBxRDdSWmlYbmtSR3RvVXB6cS1HTjZfa1N0MXZXbEljc1dHMWUzNkJkSFNwYmRySkdCV0pzdDZkUy1kb0tCa0FsTnE4UVBweTdNRnJXaDB2VkhVMnM?oc=5"
             },
             {
-              "title": "고흥 동강면 오리농장 고병원성 AI 발생…살처분 완료·확산 차단 총력 - 광주in",
-              "source": "광주in",
+              "title": "고흥 오리농장서 AI 항원 검출...전남광주시, 긴급 방역 - KBC광주방송",
+              "source": "KBC광주방송",
               "direction": "up",
-              "quality_score": 71,
+              "quality_score": 65,
               "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9rOFp4QXpEekRtZkR1V3l0WVpWaWlZY0xTLUlpT3ZHLXMyd2ZVQUtpM05YUUdYc3NRaWxNWkE4cjhWbS1HWDhxR1JFV2JBU0h6QTJlVXNXeXRRZWtCbkhoY2RpX01qMDhKTXBsYQ?oc=5"
+              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBocDV5NU5MakRmZThlSFRpSXpwWnEzd0lSUFhDTy1EdkprNWl3c2lna0Y4MEtod3Fvb0Nha2J6QnVVRUx5eXU2ck1SdUdFcHZvc3hzdHEzcHZucXF6Q1EwSg?oc=5"
             }
           ],
           "down": [],
@@ -791,97 +817,38 @@
       {
         "axis": "price",
         "label": "가격",
-        "items": 4,
+        "items": 0,
+        "has_conflict": false,
+        "severity": "none",
+        "dominant_direction": "neutral",
+        "weighted_direction": {
+          "up": 0.0,
+          "down": 0.0,
+          "neutral": 0.0
+        },
+        "conflict_ratio": 0,
+        "examples": {
+          "up": [],
+          "down": [],
+          "neutral": []
+        },
+        "memo": "가격 축은 중립 또는 보조 근거 중심"
+      },
+      {
+        "axis": "supply",
+        "label": "수급/도축",
+        "items": 1,
         "has_conflict": false,
         "severity": "none",
         "dominant_direction": "down",
         "weighted_direction": {
           "up": 0.0,
-          "down": 8.24,
-          "neutral": 6.44
+          "down": 3.23,
+          "neutral": 0.0
         },
         "conflict_ratio": 0.0,
         "examples": {
           "up": [],
-          "down": [
-            {
-              "title": "GS리테일, 축산물 유통 개선·가격 안정 기여…국무총리 표창 수상 - 이코노미사이언스",
-              "source": "이코노미사이언스",
-              "direction": "down",
-              "quality_score": 81,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1SQkpTLXBHd0FheHBoVE9URG9HWTdyVlRjMEMweHZUM2FiVFdCREdEOWRka2dyM2FIRkh4bzVVdWNqbE9aZXR0Ni1fRnFiaGF0MkNSYTVlaUFqUDhYVmQyNUY3ZlRaakFucGlNc0V5cw?oc=5"
-            },
-            {
-              "title": "계란가격 안정 추진계획 발표 - 서울Pn",
-              "source": "서울Pn",
-              "direction": "down",
-              "quality_score": 76,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBBc1gtQnd3ODZRNElaZjk1emd5UURpNVhXMGJnWmxMUHVuS1JiSklJT0tGOTlYWkpjejJpZHJVVW5CdHJDbktpQmxxZnE3NEJfcEF1SVJsT1VXTWhfQzNpMGNBSkJWdmpDcjZoMENyU01sY2tjTTRTQnlmRQ?oc=5"
-            }
-          ],
-          "neutral": [
-            {
-              "title": "소비자단체협, 올해 2분기 계란 가격 15.8% 상승... 두부-샴푸는 하락 - 전북금강일보",
-              "source": "전북금강일보",
-              "direction": "neutral",
-              "quality_score": 81,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPY2VRQ05zZXlBRkMyUmc0MW9QSGIzY0M0ZlhJZGtjRjNxd0NETDUtTjN0cG0tMHpjR3pWY180bkN4VnNvWmR5dEk2QzZZYmlYeXg4YVhmYzQzNjQycXNodmI4TTg3NEd0M3dUN1VTWjJzUXN2WHVwLTVPdHZVNUhPcnRpdHp3YV84Qnp5TWZmVG0ydE1HMlQyX2gxcG15aTZNbmIteElfTGEtMHB6MmcyLXJrZ1laWjhVaXY4bjhScGpfZw?oc=5"
-            },
-            {
-              "title": "도매가 12% 떨어졌는데 소비자가는 올랐다…계란 한 판 7100원대 - 뉴시스",
-              "source": "뉴시스",
-              "direction": "neutral",
-              "quality_score": 76,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBmekNTVkd2ODRNZWdMYW5FTldrZDAydC05Z2JiWlZTZWM3dGRCWFVsNm9oODkwWjVXVmRUVHE0OWV2UHZoRXFjQmRXUkxvVTN1eVNoUGV4RDluQ3pGczhmd9IBeEFVX3lxTE1tOEU3SFJWVzdZM3hDNHZIcnVHd2FZMkl5LWxIbDdoTXptVlZSM05xVHRYaXR1aTlUVVlMZVpfMEl4YzgwczA5dndDOEtoZmQ5MjhiZUw1Vl9ybFRXLTlFa29mZlNFOHdjVTZOeTJiU0NtRnREZGo5Vg?oc=5"
-            }
-          ]
-        },
-        "memo": "가격 축은 하방 근거 우세"
-      },
-      {
-        "axis": "supply",
-        "label": "수급/도축",
-        "items": 5,
-        "has_conflict": true,
-        "severity": "medium",
-        "dominant_direction": "up",
-        "weighted_direction": {
-          "up": 10.99,
-          "down": 6.49,
-          "neutral": 0.0
-        },
-        "conflict_ratio": 0.59,
-        "examples": {
-          "up": [
-            {
-              "title": "계란 가격 밀어올린 산란계협회 ‘과징금’ - 전북금강일보",
-              "source": "전북금강일보",
-              "direction": "up",
-              "quality_score": 93,
-              "source_level": 4,
-              "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPa2MtSG82UUVxZ2N6c3lLUHlJa0JHWXl4cE5QLUJqQjMyZHlPUUZCWnF3MmFVaU5qR3g2N0lNam94QzZBXzBVRTdkaFlrbjBtRDNpM3h5S1J6elk0S1BpZmUtRWNWM2F3bGw1b3JxZzQ1X3AxRkNyMExyUlFHaVM2ek11V0NEdmUxV203Z3ZzQjI3YTlwaDRXS3Q5RGVac29BdGlYaGRmTUVzQlBUQU9KZW83TzNFOTlqYnBkMDVmQlZLUQ?oc=5"
-            },
-            {
-              "title": "계란 공급과잉 우려…생산·유통업계 수입 확대 반발 - 축산신문",
-              "source": "축산신문",
-              "direction": "up",
-              "quality_score": 71,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0waXRfaWVSVjVtSF9zckY3Vk5BQXpuN2RfVTNwaGRFODdMaXozaFZHY1VWUDAwVVNtTWZjcllFRExFeGt4bWVtQWF3RURvVFJDVTlJUU5QZks0RHdJVmU3VDZycDhPUmRv?oc=5"
-            },
-            {
-              "title": "계란가공품 무관세 추진…산란계농가 경영악화 우려 - 축산신문",
-              "source": "축산신문",
-              "direction": "up",
-              "quality_score": 58,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5fT2RuSFZUVDhjVW5LOXdhRHQzTGs1d1RIbHRfR1B0bk02SnpOX2RSaHUwQ1BoQXptemFZUVdNdllZWm9MTTBtcHkwdndQLTlURTJHNkdyYlJDNjJKVmFhX0ZDMjdiYmtE?oc=5"
-            }
-          ],
           "down": [
             {
               "title": "GS리테일, 축산물 수급 안정 공로 ‘국무총리 표창’...새해 계란 할인도 - 비즈월드",
@@ -890,19 +857,11 @@
               "quality_score": 69,
               "source_level": 2,
               "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9NclpEV215NHZ6SG50RDMyamhlR2JkVWViYzN6VnFBTjRWVE5pMTFIMlNPMWlLX3NoUlpOd1pLSEtjY2p3SXh0MUpUdGZnNTgyUUl4Vl9aVFJCQ2RsOEpmRktORHZNU2U2ZVRR?oc=5"
-            },
-            {
-              "title": "산란계 사육 증가…계란 가격 하락 전망 - 연합뉴스",
-              "source": "연합뉴스",
-              "direction": "down",
-              "quality_score": 58,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9RN2lNejRQV2pfUVlpTHVyV3ZyTjFPSFk5Zlk5TEd0Q296RkNzLXl1ZUhxX0pVbkRmME50dHQ3ODlSSTA1QnlGRmpMaGNfVkdWNGVZdTZkRDhSZnfSAWBBVV95cUxOcElBYnNMUEdzQnVXRTBrbVhZTmNuRjF0SlpGeWNDUmUtWjFubnh4dU43QXk3NzhIYnhHOHUzQWpBX3k2RklvTGxJaTY4a3A5dERSWUtZT19DR3RmTWFZMzI?oc=5"
             }
           ],
           "neutral": []
         },
-        "memo": "수급/도축 축에서 상방·하방 근거가 동시에 감지되어 medium 충돌로 분류"
+        "memo": "수급/도축 축은 하방 근거 우세"
       },
       {
         "axis": "disease",
@@ -972,37 +931,6 @@
       {
         "axis": "news",
         "label": "뉴스/수요",
-        "items": 1,
-        "has_conflict": false,
-        "severity": "none",
-        "dominant_direction": "neutral",
-        "weighted_direction": {
-          "up": 0.0,
-          "down": 0.0,
-          "neutral": 3.17
-        },
-        "conflict_ratio": 0,
-        "examples": {
-          "up": [],
-          "down": [],
-          "neutral": [
-            {
-              "title": "[2026 농업결산-축산] 계란값 논란·CPTPP…축산업 흔든 생산기반 위기 - 한국농정신문",
-              "source": "한국농정신문",
-              "direction": "neutral",
-              "quality_score": 76,
-              "source_level": 3,
-              "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5NREhidlJyTEJMVzdWRFNvNDZOZUxwY3ZTZ2FrRHJ6TklxYjMzSy1jemEtSmlkV1lpNDlrSWVxWm9qbms1cGZ2dlVpYVhmTW5iaTFiWlIxemVWUmtWZGNpRC1CX0V1ZmvSAWtBVV95cUxQQmpiNVhKeWZjdTRwVFV4TGhKTzF0Qi00OFNFNFV6dUJEeERTc1FIWkFrVWZIOVFNUi1DZG1oZzQ2SllyZ1pjZDZwWVRuSldlVjBtdXNvY3dJcF92RVZkaGc2aFhPekF4eXBWZw?oc=5"
-            }
-          ]
-        },
-        "memo": "뉴스/수요 축은 중립 또는 보조 근거 중심"
-      }
-    ],
-    "OTHER": [
-      {
-        "axis": "price",
-        "label": "가격",
         "items": 0,
         "has_conflict": false,
         "severity": "none",
@@ -1017,6 +945,37 @@
           "up": [],
           "down": [],
           "neutral": []
+        },
+        "memo": "뉴스/수요 축은 중립 또는 보조 근거 중심"
+      }
+    ],
+    "OTHER": [
+      {
+        "axis": "price",
+        "label": "가격",
+        "items": 1,
+        "has_conflict": false,
+        "severity": "none",
+        "dominant_direction": "neutral",
+        "weighted_direction": {
+          "up": 0.0,
+          "down": 0.0,
+          "neutral": 2.67
+        },
+        "conflict_ratio": 0,
+        "examples": {
+          "up": [],
+          "down": [],
+          "neutral": [
+            {
+              "title": "“계속되는 축산물 가격담합 시비 끝낸다” - 농축유통신문",
+              "source": "농축유통신문",
+              "direction": "neutral",
+              "quality_score": 51,
+              "source_level": 3,
+              "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5tdVdqa1NfZnBaZ05XZlFVY2hVcWVkQ2JPcjd5ajJnXzdzcFJQSUFZQlZKT2Y2dGxrTzVpRnNHRHhLX3JSbm4xQmVTb0VwMllGNjVaSncwdVFxNmltRUVSSTNqa25XUEluNmc?oc=5"
+            }
+          ]
         },
         "memo": "가격 축은 중립 또는 보조 근거 중심"
       },
@@ -1052,12 +1011,12 @@
       {
         "axis": "disease",
         "label": "질병/방역",
-        "items": 10,
+        "items": 8,
         "has_conflict": false,
         "severity": "none",
         "dominant_direction": "up",
         "weighted_direction": {
-          "up": 49.02,
+          "up": 40.68,
           "down": 0.0,
           "neutral": 0.0
         },
@@ -1081,12 +1040,12 @@
               "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5BYnJaZFFjX1J2Yk9sZzZHN05QZ3lTNFd0S3duNEVyVXFoRlpYdkE0X0xndGVZUFJsOF9IM05kNVd2RXYxNzZyLWp2bU9iV1JUVElnT2ZiNm1hMmxZZnJEZy02SXNtN2JCUEFlaXFNZ3QtSWpldlJRM3dfbw?oc=5"
             },
             {
-              "title": "가축 등에 대한 일시 이동중지 명령(구제역) - 농림축산식품부",
+              "title": "알림소식 > 보도자료 > 가축전염병 보상 강화, 국경검역·현장방역 기반 확충 - 농림축산식품부",
               "source": "농림축산식품부",
               "direction": "up",
-              "quality_score": 82,
+              "quality_score": 75,
               "source_level": 5,
-              "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBtN0s2dVN0dnZ6TnJkX3RwRG1OQmlLNk8xNFZRSDBwQVprUFY2cFFNZkZTRWJxYTV4SjhxbWdQbDJQYTNNVHN1ellxYjdhWXVrNmRnQmtmX1NGanp4UUswOEpKd3NRak0?oc=5"
+              "url": "https://news.google.com/rss/articles/CBMi2ANBVV95cUxNMWlGVnRfZGNSQkV1QjRtZG5UcFFkN3JOV2tITGJvTzNPb3hQdmxBY0NVWUc4XzBWMWRaMG0xMF9KVmN0ZW1sUHBXODdiVXpfRks4RjZvWUhlVUthRVdtSzJLa1lXaXhmVXZLNTh3alpNQkhvdllsWFZ4emtnZldLTXIzV3RUbVY3TW9fUzF2ajVOS3dQNXdHemo4bzh6bHIySXZDWTItRkVQdWNyQzhqV1R0amY2LTJBbXBUY3c3WUFMQ1JpSlNNZXRKWEhoN0VxT3UtdHdQLThBbkc0YnY4bzFHQ0dfZDlGNFZqZ0ctb2VxQ0tLZ1FfbVVCMVpfdXpwc1ZTSDZmNU8wTnNMQmljWldPOWQyeVpnMlFsZzBESF8zUUpVTzFRRTZ0UC1lV0FsNmpnbGhxQ3dNZVlMUzNKSHJFVXdnOUJoQzRFQmxVeHFyOE1xQXVXSWhrUG9KeDRrb1pRdFUwdWQyOWlxUGJBZ0lhRjFqNkZYRFpsdmFlSzJ5SkxnaDRhSVVxdDliUUZNVENjUnpLaHdBNkJKd0Z0MmVuXzdkMVVSWVFubEpIVHNTY0pQQnAwVnAyS3EtWG4weE5EZEVFY0FmV29yc1F3bjhiZk55WXJq?oc=5"
             }
           ],
           "down": [],
@@ -1134,14 +1093,14 @@
       {
         "axis": "news",
         "label": "뉴스/수요",
-        "items": 7,
+        "items": 8,
         "has_conflict": false,
         "severity": "none",
         "dominant_direction": "neutral",
         "weighted_direction": {
           "up": 0.0,
           "down": 0.0,
-          "neutral": 26.09
+          "neutral": 29.74
         },
         "conflict_ratio": 0,
         "examples": {
